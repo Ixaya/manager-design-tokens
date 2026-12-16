@@ -1,0 +1,50 @@
+{
+  "name": "@ixaya/manager-design-tokens",
+  "version": "0.1.0",
+  "description": "Design tokens of Ixaya Manager: the colour, type, space, radius, shadow, motion and breakpoint contract shared by the Vue and the React implementation.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/tokens.js",
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "import": "./dist/tokens.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/check.mjs && node scripts/smoke.mjs",
+    "prepublishOnly": "node scripts/check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ixaya/manager-design-tokens.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "ixaya",
+    "manager",
+    "accessibility",
+    "wcag"
+  ]
+}

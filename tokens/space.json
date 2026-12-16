@@ -1,0 +1,14 @@
+{
+  "group": "space",
+  "description": "Spacing scale in rem. Four steps under 1rem for control interiors, four above for rhythm between blocks. Values published at manager.ixaya.org.",
+  "tokens": {
+    "1": { "value": "0.25rem", "role": "Hairline gap: icon to label, badge inset" },
+    "2": { "value": "0.5rem", "role": "Tight stack: list item to its note" },
+    "3": { "value": "0.75rem", "role": "Control padding, inline gaps" },
+    "4": { "value": "1rem", "role": "Default gap between blocks" },
+    "5": { "value": "1.5rem", "role": "Card padding, paragraph to heading" },
+    "6": { "value": "2rem", "role": "Section separation" },
+    "7": { "value": "3rem", "role": "Page head to content" },
+    "8": { "value": "4rem", "role": "End of a long page" }
+  }
+}

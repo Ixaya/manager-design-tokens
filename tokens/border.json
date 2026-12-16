@@ -1,0 +1,8 @@
+{
+  "group": "border",
+  "description": "Composite tokens. They reference other tokens on purpose: a border is a width, a style and a colour, and the colour is the one the contrast guard measures.",
+  "tokens": {
+    "default": { "value": "1px solid var(--color-line)", "role": "Card, panel and section rule" },
+    "control": { "value": "1px solid var(--color-line-strong)", "role": "Input and select edge" }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "group": "color",
+  "description": "Semantic colour. Every value here is taken from the identity Ixaya Manager already publishes at manager.ixaya.org; the dark theme is the same ink and paper with the roles inverted.",
+  "tokens": {
+    "paper": {
+      "light": "#fcfbf8",
+      "dark": "#11161b",
+      "role": "Page background"
+    },
+    "paper-sunken": {
+      "light": "#f3f1ec",
+      "dark": "#0a0e12",
+      "role": "Recessed surface: cards, panels, table headers, code blocks"
+    },
+    "ink": {
+      "light": "#11161b",
+      "dark": "#f2f0ea",
+      "role": "Body text and headings"
+    },
+    "ink-soft": {
+      "light": "#4c5560",
+      "dark": "#8f9aa3",
+      "role": "Secondary text, captions, table labels"
+    },
+    "line": {
+      "light": "#d6d2ca",
+      "dark": "#2a323a",
+      "role": "Decorative rule and card border. Exempt from WCAG 1.4.11"
+    },
+    "line-strong": {
+      "light": "#8f8a80",
+      "dark": "#6a747c",
+      "role": "Structural border: table cells, control edges. Must reach 3:1"
+    },
+    "accent": {
+      "light": "#0e4a67",
+      "dark": "#4a94b3",
+      "role": "Links, primary button fill, focus ring"
+    },
+    "accent-strong": {
+      "light": "#093449",
+      "dark": "#7cc0d8",
+      "role": "Hover and visited state of the accent"
+    },
+    "code-surface": {
+      "light": "#f3f1ec",
+      "dark": "#0a0e12",
+      "role": "Inline code and code block background"
+    },
+    "code-ink": {
+      "light": "#11161b",
+      "dark": "#f2f0ea",
+      "role": "Inline code and code block text"
+    },
+    "danger": {
+      "light": "#9c3323",
+      "dark": "#e58a7b",
+      "role": "Error text and error border"
+    },
+    "danger-surface": {
+      "light": "#f4ebe7",
+      "dark": "#33292a",
+      "role": "Error banner background: danger mixed 8% (light) / 16% (dark) over paper"
+    }
+  }
+}

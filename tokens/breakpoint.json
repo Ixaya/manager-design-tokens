@@ -1,0 +1,8 @@
+{
+  "group": "breakpoint",
+  "description": "The two breakpoints the product actually uses, expressed mobile-first. A template that needs a third one proposes it here first: three breakpoints in the design system, not seven in the codebase.",
+  "tokens": {
+    "md": { "value": "48rem", "role": "One column to two: doc panel becomes sticky, header rows align" },
+    "lg": { "value": "64rem", "role": "Two columns to three: sidebar and body sit side by side" }
+  }
+}

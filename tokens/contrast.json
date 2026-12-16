@@ -1,0 +1,131 @@
+{
+  "description": "Every foreground/background pair the product needs, measured in both themes by scripts/check.mjs. A pair below its minimum breaks the build. 4.5 is WCAG 2.2 AA for text (1.4.3); 3 is AA for UI components, borders and focus indicators (1.4.11).",
+  "pairs": [
+    {
+      "id": "body",
+      "foreground": "color.ink",
+      "background": "color.paper",
+      "minimum": 4.5,
+      "role": "Body text on the page"
+    },
+    {
+      "id": "body-soft",
+      "foreground": "color.ink-soft",
+      "background": "color.paper",
+      "minimum": 4.5,
+      "role": "Secondary text, meta line, caption on the page"
+    },
+    {
+      "id": "body-soft-sunken",
+      "foreground": "color.ink-soft",
+      "background": "color.paper-sunken",
+      "minimum": 4.5,
+      "role": "Secondary text inside a card, panel or doc sidebar"
+    },
+    {
+      "id": "body-sunken",
+      "foreground": "color.ink",
+      "background": "color.paper-sunken",
+      "minimum": 4.5,
+      "role": "Body text inside a card or panel"
+    },
+    {
+      "id": "link",
+      "foreground": "color.accent",
+      "background": "color.paper",
+      "minimum": 4.5,
+      "role": "Link text on the page"
+    },
+    {
+      "id": "link-hover",
+      "foreground": "color.accent-strong",
+      "background": "color.paper",
+      "minimum": 4.5,
+      "role": "Link text on hover"
+    },
+    {
+      "id": "link-sunken",
+      "foreground": "color.accent",
+      "background": "color.paper-sunken",
+      "minimum": 4.5,
+      "role": "Link inside a card, panel or the doc sidebar"
+    },
+    {
+      "id": "link-hover-sunken",
+      "foreground": "color.accent-strong",
+      "background": "color.paper-sunken",
+      "minimum": 4.5,
+      "role": "Link on hover inside a card or panel"
+    },
+    {
+      "id": "button-label",
+      "foreground": "color.paper",
+      "background": "color.accent",
+      "minimum": 4.5,
+      "role": "Label of a primary button"
+    },
+    {
+      "id": "button-label-hover",
+      "foreground": "color.paper",
+      "background": "color.accent-strong",
+      "minimum": 4.5,
+      "role": "Label of a primary button on hover"
+    },
+    {
+      "id": "code",
+      "foreground": "color.code-ink",
+      "background": "color.code-surface",
+      "minimum": 4.5,
+      "role": "Inline code and code block text"
+    },
+    {
+      "id": "table-rule",
+      "foreground": "color.line-strong",
+      "background": "color.paper",
+      "minimum": 3,
+      "role": "Table cell border and control edge (UI component, 1.4.11)"
+    },
+    {
+      "id": "table-rule-sunken",
+      "foreground": "color.line-strong",
+      "background": "color.paper-sunken",
+      "minimum": 3,
+      "role": "Control edge inside a panel or card"
+    },
+    {
+      "id": "focus-ring",
+      "foreground": "color.accent",
+      "background": "color.paper",
+      "minimum": 3,
+      "role": "Focus indicator on the page (1.4.11)"
+    },
+    {
+      "id": "focus-ring-sunken",
+      "foreground": "color.accent",
+      "background": "color.paper-sunken",
+      "minimum": 3,
+      "role": "Focus indicator inside a panel"
+    },
+    {
+      "id": "danger-text",
+      "foreground": "color.danger",
+      "background": "color.danger-surface",
+      "minimum": 4.5,
+      "role": "Error message inside its banner"
+    },
+    {
+      "id": "danger-on-page",
+      "foreground": "color.danger",
+      "background": "color.paper",
+      "minimum": 4.5,
+      "role": "Error label outside a banner"
+    },
+    {
+      "id": "danger-border",
+      "foreground": "color.danger",
+      "background": "color.paper",
+      "minimum": 3,
+      "role": "Invalid field edge (UI component, 1.4.11)"
+    }
+  ]
+}

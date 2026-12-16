@@ -1,0 +1,52 @@
+{
+  "group": "typography",
+  "description": "Type families, fluid scale, line heights, tracking and weights. The scale is the one published at manager.ixaya.org; fluid sizes are kept as clamp() so the same token works at 375px and at 1440px.",
+  "tokens": [
+    {
+      "group": "font",
+      "tokens": {
+        "sans": {
+          "value": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+          "role": "Interface and body text. No webfont: the site ships system stacks and so does this package"
+        },
+        "mono": {
+          "value": "ui-monospace, SFMono-Regular, Menlo, Consolas, \"Liberation Mono\", monospace",
+          "role": "Code, tokens and tabular identifiers"
+        }
+      }
+    },
+    {
+      "group": "text",
+      "tokens": {
+        "sm": { "value": "clamp(0.85rem, 0.83rem + 0.1vw, 0.9rem)", "role": "Meta, captions, table cells" },
+        "base": { "value": "clamp(1rem, 0.97rem + 0.15vw, 1.0625rem)", "role": "Body copy" },
+        "lg": { "value": "clamp(1.15rem, 1.09rem + 0.3vw, 1.3rem)", "role": "Lead paragraph, card title, h3" },
+        "xl": { "value": "clamp(1.4rem, 1.28rem + 0.6vw, 1.75rem)", "role": "h2" },
+        "2xl": { "value": "clamp(1.75rem, 1.5rem + 1.2vw, 2.35rem)", "role": "Section headline" },
+        "3xl": { "value": "clamp(2.1rem, 1.65rem + 2.2vw, 3.1rem)", "role": "Page h1" }
+      }
+    },
+    {
+      "group": "leading",
+      "tokens": {
+        "tight": { "value": "1.2", "role": "Headings and single-line labels" },
+        "body": { "value": "1.65", "role": "Body copy" }
+      }
+    },
+    {
+      "group": "tracking",
+      "tokens": {
+        "tight": { "value": "-0.02em", "role": "Page h1" },
+        "snug": { "value": "-0.01em", "role": "Brand and card titles" }
+      }
+    },
+    {
+      "group": "weight",
+      "tokens": {
+        "regular": { "value": "400", "role": "Body copy" },
+        "semibold": { "value": "600", "role": "Links, h2, emphasis" },
+        "strong": { "value": "650", "role": "Brand, table headers, current nav item" }
+      }
+    }
+  ]
+}

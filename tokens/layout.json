@@ -1,0 +1,10 @@
+{
+  "group": "layout",
+  "cssPrefix": "",
+  "description": "Measure and shell: how wide a line of text may get before it stops being readable, and how wide the page content sits inside the viewport. Unprefixed on purpose: the product already calls them --measure, --shell and --diagram, and adopting this package must not rename a single custom property.",
+  "tokens": {
+    "measure": { "value": "68ch", "role": "Maximum length of a line of prose" },
+    "shell": { "value": "74rem", "role": "Maximum width of the page content column" },
+    "diagram": { "value": "420px", "role": "Maximum width of an inline figure" }
+  }
+}

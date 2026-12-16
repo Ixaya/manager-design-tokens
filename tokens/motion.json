@@ -1,0 +1,11 @@
+{
+  "group": "motion",
+  "description": "Durations and easings. Nothing decorative: a transition exists to explain where an element came from. Reduced-motion users get the same states with every duration at 0ms (the generated CSS does it, not the consumer).",
+  "tokens": {
+    "duration-fast": { "value": "120ms", "role": "Hover, focus, colour change" },
+    "duration-base": { "value": "180ms", "role": "Panel and menu open" },
+    "duration-slow": { "value": "240ms", "role": "Dialog enter, page-level reveal" },
+    "easing-standard": { "value": "cubic-bezier(0.2, 0, 0, 1)", "role": "Default for every transition" },
+    "easing-exit": { "value": "cubic-bezier(0.4, 0, 1, 1)", "role": "Leaving the screen" }
+  }
+}

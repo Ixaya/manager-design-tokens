@@ -1,0 +1,270 @@
+/* Generated from tokens/*.json by scripts/build.mjs — do not edit by hand.
+ * @ixaya/manager-design-tokens 0.1.0 · MIT · git+https://github.com/Ixaya/manager-design-tokens.git
+ * Source: tokens/*.json. Run `npm run build` after editing them. */
+
+:root {
+  color-scheme: light;
+
+  /* color */
+  --color-paper: #fcfbf8;
+  --color-paper-sunken: #f3f1ec;
+  --color-ink: #11161b;
+  --color-ink-soft: #4c5560;
+  --color-line: #d6d2ca;
+  --color-line-strong: #8f8a80;
+  --color-accent: #0e4a67;
+  --color-accent-strong: #093449;
+  --color-code-surface: #f3f1ec;
+  --color-code-ink: #11161b;
+  --color-danger: #9c3323;
+  --color-danger-surface: #f4ebe7;
+
+  /* font */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* text */
+  --text-sm: clamp(0.85rem, 0.83rem + 0.1vw, 0.9rem);
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-lg: clamp(1.15rem, 1.09rem + 0.3vw, 1.3rem);
+  --text-xl: clamp(1.4rem, 1.28rem + 0.6vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.35rem);
+  --text-3xl: clamp(2.1rem, 1.65rem + 2.2vw, 3.1rem);
+
+  /* leading */
+  --leading-tight: 1.2;
+  --leading-body: 1.65;
+
+  /* tracking */
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+
+  /* weight */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-strong: 650;
+
+  /* space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* radius */
+  --radius: 0.375rem;
+
+  /* shadow */
+  --shadow-1: 0 1px 2px rgb(17 22 27 / 8%);
+  --shadow-2: 0 4px 12px rgb(17 22 27 / 10%);
+  --shadow-3: 0 12px 32px rgb(17 22 27 / 14%);
+
+  /* motion */
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 180ms;
+  --motion-duration-slow: 240ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* breakpoint */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  /* layout */
+  --measure: 68ch;
+  --shell: 74rem;
+  --diagram: 420px;
+
+  /* border */
+  --border: 1px solid var(--color-line);
+  --border-control: 1px solid var(--color-line-strong);
+
+  /* focus */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-ring-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* color */
+    --color-paper: #11161b;
+    --color-paper-sunken: #0a0e12;
+    --color-ink: #f2f0ea;
+    --color-ink-soft: #8f9aa3;
+    --color-line: #2a323a;
+    --color-line-strong: #6a747c;
+    --color-accent: #4a94b3;
+    --color-accent-strong: #7cc0d8;
+    --color-code-surface: #0a0e12;
+    --color-code-ink: #f2f0ea;
+    --color-danger: #e58a7b;
+    --color-danger-surface: #33292a;
+
+    /* font */
+    --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* text */
+    --text-sm: clamp(0.85rem, 0.83rem + 0.1vw, 0.9rem);
+    --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+    --text-lg: clamp(1.15rem, 1.09rem + 0.3vw, 1.3rem);
+    --text-xl: clamp(1.4rem, 1.28rem + 0.6vw, 1.75rem);
+    --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.35rem);
+    --text-3xl: clamp(2.1rem, 1.65rem + 2.2vw, 3.1rem);
+
+    /* leading */
+    --leading-tight: 1.2;
+    --leading-body: 1.65;
+
+    /* tracking */
+    --tracking-tight: -0.02em;
+    --tracking-snug: -0.01em;
+
+    /* weight */
+    --weight-regular: 400;
+    --weight-semibold: 600;
+    --weight-strong: 650;
+
+    /* space */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+
+    /* radius */
+    --radius: 0.375rem;
+
+    /* shadow */
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 45%);
+    --shadow-2: 0 6px 16px rgb(0 0 0 / 55%);
+    --shadow-3: 0 16px 40px rgb(0 0 0 / 65%);
+
+    /* motion */
+    --motion-duration-fast: 120ms;
+    --motion-duration-base: 180ms;
+    --motion-duration-slow: 240ms;
+    --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+    --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+    /* breakpoint */
+    --breakpoint-md: 48rem;
+    --breakpoint-lg: 64rem;
+
+    /* layout */
+    --measure: 68ch;
+    --shell: 74rem;
+    --diagram: 420px;
+
+    /* border */
+    --border: 1px solid var(--color-line);
+    --border-control: 1px solid var(--color-line-strong);
+
+    /* focus */
+    --focus-ring: 2px solid var(--color-accent);
+    --focus-ring-offset: 2px;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* color */
+  --color-paper: #11161b;
+  --color-paper-sunken: #0a0e12;
+  --color-ink: #f2f0ea;
+  --color-ink-soft: #8f9aa3;
+  --color-line: #2a323a;
+  --color-line-strong: #6a747c;
+  --color-accent: #4a94b3;
+  --color-accent-strong: #7cc0d8;
+  --color-code-surface: #0a0e12;
+  --color-code-ink: #f2f0ea;
+  --color-danger: #e58a7b;
+  --color-danger-surface: #33292a;
+
+  /* font */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* text */
+  --text-sm: clamp(0.85rem, 0.83rem + 0.1vw, 0.9rem);
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --text-lg: clamp(1.15rem, 1.09rem + 0.3vw, 1.3rem);
+  --text-xl: clamp(1.4rem, 1.28rem + 0.6vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.5rem + 1.2vw, 2.35rem);
+  --text-3xl: clamp(2.1rem, 1.65rem + 2.2vw, 3.1rem);
+
+  /* leading */
+  --leading-tight: 1.2;
+  --leading-body: 1.65;
+
+  /* tracking */
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+
+  /* weight */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-strong: 650;
+
+  /* space */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* radius */
+  --radius: 0.375rem;
+
+  /* shadow */
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 45%);
+  --shadow-2: 0 6px 16px rgb(0 0 0 / 55%);
+  --shadow-3: 0 16px 40px rgb(0 0 0 / 65%);
+
+  /* motion */
+  --motion-duration-fast: 120ms;
+  --motion-duration-base: 180ms;
+  --motion-duration-slow: 240ms;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* breakpoint */
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+
+  /* layout */
+  --measure: 68ch;
+  --shell: 74rem;
+  --diagram: 420px;
+
+  /* border */
+  --border: 1px solid var(--color-line);
+  --border-control: 1px solid var(--color-line-strong);
+
+  /* focus */
+  --focus-ring: 2px solid var(--color-accent);
+  --focus-ring-offset: 2px;
+}
+
+/* Reduced motion: the states stay, the movement goes. Done here so no consumer can forget it. */
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  :root[data-theme] {
+    --motion-duration-fast: 0ms;
+    --motion-duration-base: 0ms;
+    --motion-duration-slow: 0ms;
+  }
+}
