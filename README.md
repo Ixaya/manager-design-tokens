@@ -12,8 +12,12 @@ of them owns it.
 ## Install
 
 ```bash
-npm install @ixaya/manager-design-tokens
+npm install github:Ixaya/manager-design-tokens
 ```
+
+That is the command that works today: the package is not on the npm registry yet (card `t_bd18d2e0`).
+When `0.1.0` is published it becomes `npm install @ixaya/manager-design-tokens`, and the import paths
+below do not change.
 
 ```ts
 import '@ixaya/manager-design-tokens/css';                  // the custom properties, --mgr-*

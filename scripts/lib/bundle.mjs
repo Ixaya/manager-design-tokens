@@ -29,6 +29,8 @@ export const GENERATED = [
   'README.md',
   'demo/index.html',
   'demo/tokens.css',
+  'demo/contrast.json',
+  'demo/tokens.json',
   'docs/design-tokens.md',
 ];
 
@@ -47,13 +49,14 @@ export function renderAll(root) {
   files.set('dist/index.d.ts', renderDts(tokens, declared));
   files.set('dist/tokens.json', JSON.stringify(tokens, null, 2));
   files.set('dist/contrast.json', `${JSON.stringify(asJson(result), null, 2)}\n`);
-
   files.set(
     'README.md',
     renderReadme(read(root, 'README.md'), tokens, declared, result),
   );
   files.set('demo/index.html', renderDemo(read(root, 'templates/demo.html'), tokens, declared, result));
   files.set('demo/tokens.css', css);
+  files.set('demo/contrast.json', files.get('dist/contrast.json'));
+  files.set('demo/tokens.json', files.get('dist/tokens.json'));
   files.set('docs/design-tokens.md', renderDocs(read(root, 'templates/design-tokens.md'), tokens, declared, result));
 
   return { tokens, declared, result, files };

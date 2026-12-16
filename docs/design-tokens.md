@@ -20,8 +20,11 @@ the roles inverted. Nothing is designed here that the product does not already d
 ## Install
 
 ```sh
-npm install @ixaya/manager-design-tokens
+npm install github:Ixaya/manager-design-tokens
 ```
+
+The package is not on the npm registry yet, so that is the command that works today. When `0.1.0` is
+published it becomes `npm install @ixaya/manager-design-tokens`; the import paths do not change.
 
 ## Use it in CSS
 

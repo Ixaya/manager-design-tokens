@@ -278,13 +278,14 @@ footer p{margin:0 0 var(--mgr-space-4);max-width:var(--mgr-size-measure)}
       <section id="install">
         <h2>Install</h2>
         <p class="section__meta">No runtime dependencies, no framework in the tree: this package is what both implementations read, so neither of them owns it.</p>
-<pre><code>npm install @ixaya/manager-design-tokens
+<pre><code>npm install github:Ixaya/manager-design-tokens
 
 # the custom properties, --mgr-*
 import '@ixaya/manager-design-tokens/css';
 
 # the same values, for code that paints outside CSS
 import { tokens, cssVariables } from '@ixaya/manager-design-tokens';</code></pre>
+        <p class="section__meta">The command above is the one that works today. When <code>0.1.0</code> is on the registry it becomes <code>npm install @ixaya/manager-design-tokens</code>, with the same import paths.</p>
         <p>A component asks for a role, never for a hue: <code>var(--mgr-color-text-secondary)</code>, not <code>#4c5560</code>. If a component needs a value that is not here, the value belongs in <code>tokens/tokens.json</code> first.</p>
       </section>
 
@@ -434,7 +435,7 @@ import { tokens, cssVariables } from '@ixaya/manager-design-tokens';</code></pre
       <section id="contrast">
         <h2>Contrast, measured</h2>
         <p class="section__meta">{{PAIR_COUNT}} pairs × 2 themes = {{MEASUREMENT_COUNT}} measurements · WCAG 2.2 AA: 4.5:1 for text, 3:1 for the boundary of a control and for a focus indicator. All {{MEASUREMENT_COUNT}} pass — a pair below its minimum stops <code>npm run build</code> before anything is written, so a failing pairing cannot reach this page. Tightest margin today: {{TIGHTEST}}.</p>
-        <p class="section__meta">Role names map to variables in kebab case: <code>text.primary</code> is <code>--mgr-color-text-primary</code>. Ratios are shown as numbers, not as red and green, so the reading does not depend on a hue.</p>
+        <p class="section__meta">Role names map to variables in kebab case: <code>text.primary</code> is <code>--mgr-color-text-primary</code>. Ratios are shown as numbers, not as red and green, so the reading does not depend on a hue. The same measurement, machine-readable, is <a href="./contrast.json">contrast.json</a>.</p>
         <div class="table-wrap">
           <table id="contrast-table">
             <caption>Every foreground/background pair the product needs, measured in both themes</caption>
