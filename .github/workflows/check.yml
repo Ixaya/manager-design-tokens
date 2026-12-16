@@ -1,0 +1,23 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No install step, and that is a rule: the package has no dependencies, so
+      # the check runs on a bare Node and cannot be shadowed by a transitive one.
+      - name: Contrast gate
+        run: node scripts/check-contrast.mjs
+      - name: Generated files match tokens/tokens.json
+        run: node scripts/check.mjs
+      - name: Contrast table
+        run: node scripts/check-contrast.mjs --md >> "$GITHUB_STEP_SUMMARY"

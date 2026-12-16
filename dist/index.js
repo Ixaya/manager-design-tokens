@@ -672,7 +672,7 @@ const variableSets = {
   }
 };
 
-/** Flat `--ix-*` map for a mode, for code that has to paint outside CSS (charts, PDF, canvas). */
+/** Flat `--mgr-*` map for a mode, for code that has to paint outside CSS (charts, PDF, canvas). */
 export function cssVariables(mode = "light") {
   const set = variableSets[mode];
   if (!set) throw new Error('Unknown theme "' + mode + '". Available: ' + Object.keys(variableSets).join(', '));

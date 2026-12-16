@@ -1,125 +1,59 @@
 /**
- * @ixaya/manager-design-tokens — contrast gate.
+ * @ixaya/manager-design-tokens — contrast gate, from the command line.
  *
- * Every pair declared in tokens/contrast is measured in every mode, using the
- * same WCAG 2.x formula the Manager site's scripts/check-build.mjs uses. A pair
- * below its minimum fails the build: a colour pair that only "looks fine" is how
- * a design system ships an unreadable table two releases later.
+ * The gate itself lives in `lib/contrast.mjs` and runs inside `npm run build`, so
+ * a pair below its minimum stops the build before the stylesheet is written. This
+ * file is the same measurement with a human output.
  *
- *   node scripts/check-contrast.mjs          → gate (exit 1 on failure)
- *   node scripts/check-contrast.mjs --md     → the same table as Markdown
- *   node scripts/check-contrast.mjs --json   → machine-readable, for CI
+ *   node scripts/check-contrast.mjs          → the table, exit 1 on a failure
+ *   node scripts/check-contrast.mjs --md     → the same table as Markdown (for a PR)
+ *   node scripts/check-contrast.mjs --json   → dist/contrast.json, for the site build
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, '..');
-const tokens = JSON.parse(readFileSync(path.join(ROOT, 'tokens/tokens.json'), 'utf8'));
+import { asJson, measure } from './lib/contrast.mjs';
+import { contrastMarkdown, contrastNotes } from './lib/artifacts.mjs';
+import { loadTokens } from './lib/tokens.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const tokens = loadTokens(ROOT);
+const result = measure(tokens);
 const asMarkdown = process.argv.includes('--md');
-const asJson = process.argv.includes('--json');
+const asJsonOut = process.argv.includes('--json');
 
-function relativeLuminance(hex) {
-  const clean = hex.trim().replace('#', '');
-  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
-  const [r, g, b] = [0, 2, 4]
-    .map((offset) => parseInt(clean.slice(offset, offset + 2), 16) / 255)
-    .map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-}
-
-export function contrast(foreground, background) {
-  const a = relativeLuminance(foreground);
-  const b = relativeLuminance(background);
-  if (a === null || b === null) return null;
-  const [light, dark] = [a, b].sort((x, y) => y - x);
-  return (light + 0.05) / (dark + 0.05);
-}
-
-const resolve = (mode, dotted) => {
-  let node = tokens.color[mode];
-  for (const part of dotted.split('.')) {
-    if (node === undefined || node === null) return undefined;
-    node = node[part];
-  }
-  return typeof node === 'string' ? node : undefined;
-};
-
-const modes = tokens.meta.modes;
-const rows = [];
-const problems = [];
-
-for (const mode of modes) {
-  for (const pair of tokens.contrast) {
-    const fg = resolve(mode, pair.fg);
-    const bg = resolve(mode, pair.bg);
-    if (!fg) problems.push(`${mode}: pair references ${pair.fg}, which is not a colour token`);
-    if (!bg) problems.push(`${mode}: pair references ${pair.bg}, which is not a colour token`);
-    if (!fg || !bg) continue;
-    const ratio = contrast(fg, bg);
-    if (ratio === null) {
-      problems.push(`${mode}: ${pair.fg} on ${pair.bg} — ${!fg ? pair.fg : pair.bg} is not a 6-digit hex, so it cannot be measured`);
-      continue;
-    }
-    rows.push({ mode, fg: pair.fg, bg: pair.bg, fgValue: fg, bgValue: bg, ratio, min: pair.min, note: pair.note ?? '', ok: ratio >= pair.min });
-  }
-}
-
-const failed = rows.filter((row) => !row.ok);
-
-if (asJson) {
-  const payload = {
-    ok: failed.length === 0 && problems.length === 0,
-    measured: rows.length,
-    pairs: tokens.contrast.length,
-    modes,
-    failed: failed.map((row) => ({ mode: row.mode, fg: row.fg, bg: row.bg, ratio: Number(row.ratio.toFixed(2)), min: row.min })),
-    unresolved: problems,
-    rows: rows.map((row) => ({ ...row, ratio: Number(row.ratio.toFixed(2)) })),
-  };
+if (asJsonOut) {
   mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
-  writeFileSync(path.join(ROOT, 'dist/contrast.json'), `${JSON.stringify(payload, null, 2)}\n`);
-  console.log(JSON.stringify(payload, null, 2));
-  process.exit(payload.ok ? 0 : 1);
-}
-
-if (asMarkdown) {
-  const head =
-    `| Mode | Foreground | Background | Measured | Minimum | Result |\n` +
-    `| --- | --- | --- | ---: | ---: | --- |\n`;
-  const body = rows
-    .map(
-      (row) =>
-        `| ${row.mode} | \`${row.fg}\` (${row.fgValue}) | \`${row.bg}\` (${row.bgValue}) | ` +
-        `${row.ratio.toFixed(2)}:1 | ${row.min}:1 | ${row.ok ? 'pass' : 'FAIL'} |`,
-    )
-    .join('\n');
-  const notes = rows.filter((row) => row.note).map((row) => `- **${row.fg} / ${row.bg}** (${row.mode}) — ${row.note}`);
-  console.log(`<!-- generated by packages/design-tokens/scripts/check-contrast.mjs --md -->\n\n${head}${body}\n\n${notes.join('\n')}\n`);
-  process.exit(failed.length === 0 && problems.length === 0 ? 0 : 1);
-}
-
-const label = (row) => `${row.fg} on ${row.bg}`;
-const width = Math.max(...rows.map((row) => label(row).length), 10);
-for (const row of rows) {
-  const mark = row.ok ? 'ok  ' : 'FAIL';
+  writeFileSync(path.join(ROOT, 'dist/contrast.json'), `${JSON.stringify(asJson(result), null, 2)}\n`);
+  console.log(JSON.stringify(asJson(result), null, 2));
+} else if (asMarkdown) {
   console.log(
-    `  ${mark} ${row.mode.padEnd(5)} ${label(row).padEnd(width)}  ${row.ratio.toFixed(2).padStart(5)}:1  (min ${row.min})`,
+    `<!-- generated by scripts/check-contrast.mjs --md; do not edit by hand -->\n\n` +
+      `${contrastMarkdown(tokens, result)}\n\n${contrastNotes(tokens, result)}`,
+  );
+} else {
+  const label = (row) => `${row.fg} on ${row.bg}`;
+  const width = Math.max(...result.rows.map((row) => label(row).length), 10);
+  for (const row of result.rows) {
+    console.log(
+      `  ${row.ok ? 'ok  ' : 'FAIL'} ${row.mode.padEnd(5)} ${label(row).padEnd(width)}  ` +
+        `${row.ratio.toFixed(2).padStart(5)}:1  (min ${row.min})`,
+    );
+  }
+  console.log(
+    `\ncontrast: ${result.measurements} measurements over ${result.modes.length} modes ` +
+      `(${result.pairs} distinct pairs), all at or above AA.`,
   );
 }
 
-if (problems.length > 0 || failed.length > 0) {
+if (!result.ok) {
   console.error(
-    `\ncontrast: ${failed.length} pair(s) below AA and ${problems.length} unresolved reference(s) — the build stops here.`,
+    `\ncontrast: ${result.failed.length} pair(s) below AA and ${result.problems.length} unresolved reference(s) — the build stops here.`,
   );
-  for (const problem of problems) console.error(`  ${problem}`);
-  for (const row of failed) {
-    console.error(`  ${row.mode}: ${label(row)} is ${row.ratio.toFixed(2)}:1, below ${row.min}:1`);
+  for (const problem of result.problems) console.error(`  ${problem}`);
+  for (const row of result.failed) {
+    console.error(`  ${row.mode}: ${row.fg} on ${row.bg} is ${row.ratio.toFixed(2)}:1, below ${row.min}:1`);
   }
   process.exit(1);
 }
-
-console.log(
-  `contrast: ${rows.length} pairs measured over ${modes.length} modes (${tokens.contrast.length} distinct pairs), all at or above AA.`,
-);

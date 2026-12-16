@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ixaya/manager-design-tokens {{VERSION}} · reference</title>
+<meta name="description" content="The design tokens of Ixaya Manager: the colour, type, space, motion and breakpoint contract the Vue and the React implementation both read. Every value and every contrast ratio on this page is generated from tokens/tokens.json.">
+<link rel="stylesheet" href="./tokens.css">
+<script>
+/* Before the first paint, so a shared link or a screenshot does not flash the
+   wrong theme. ?theme=light|dark makes a capture reproducible; the choice is kept
+   for the rest of the visit, and the control in the masthead still owns it. */
+(() => {
+  const fromUrl = new URLSearchParams(location.search).get('theme');
+  if (fromUrl !== 'light' && fromUrl !== 'dark') return;
+  document.documentElement.dataset.theme = fromUrl;
+  try { localStorage.setItem('ixaya-manager-theme', fromUrl); } catch { /* private mode */ }
+})();
+</script>
+<style>
+/* Everything below is built from the tokens: no literal colour, size, radius or
+   duration. If a value is needed here, it belongs in tokens/tokens.json first. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mgr-color-surface-base);color:var(--mgr-color-text-primary);
+  font-family:var(--mgr-font-family-sans);font-size:var(--mgr-font-size-lg);
+  line-height:var(--mgr-line-height-relaxed);text-rendering:optimizeLegibility}
+.skip{position:absolute;left:var(--mgr-space-16);top:var(--mgr-space-16);z-index:var(--mgr-z-toast);
+  transform:translateY(-200%);background:var(--mgr-color-surface-raised);color:var(--mgr-color-text-primary);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-control);border-radius:var(--mgr-radius-md);
+  padding:var(--mgr-space-8) var(--mgr-space-16)}
+.skip:focus{transform:none}
+/* No element of this page transitions a colour that comes from a token: a themed
+   colour in transition is a colour at an unmeasured ratio for the length of the
+   transition, and a theme switch would cross-fade new ink onto old paper. Motion
+   is documented below and applied by the components, not by the reference page. */
+:focus-visible{outline:var(--mgr-size-focus-ring) solid var(--mgr-color-border-focus);
+  outline-offset:var(--mgr-size-focus-offset);border-radius:var(--mgr-radius-sm)}
+a{color:var(--mgr-color-accent-base);text-decoration-thickness:var(--mgr-size-border);text-underline-offset:.18em}
+a:hover{color:var(--mgr-color-accent-hover)}
+code,kbd{font-family:var(--mgr-font-family-mono);font-size:.9em}
+.shell{width:100%;max-width:var(--mgr-size-container);margin-inline:auto;padding-inline:var(--mgr-space-24)}
+@media (width>=768px){.shell{padding-inline:var(--mgr-space-32)}}
+
+/* masthead: a rule, a name, a control — nothing floating */
+.masthead{border-bottom:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  background:var(--mgr-color-surface-base);position:sticky;top:0;z-index:var(--mgr-z-sticky)}
+.masthead__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--mgr-space-8) var(--mgr-space-24);padding-block:var(--mgr-space-12)}
+.brand{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--mgr-space-8);margin:0;
+  font-weight:var(--mgr-font-weight-semibold);letter-spacing:var(--mgr-tracking-tight)}
+.brand__product{font-size:var(--mgr-font-size-md)}
+.brand__what{font-weight:var(--mgr-font-weight-regular);color:var(--mgr-color-text-secondary);
+  font-size:var(--mgr-font-size-sm)}
+.pill{font-family:var(--mgr-font-family-mono);font-size:var(--mgr-font-size-xs);
+  color:var(--mgr-color-text-secondary);border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-radius:var(--mgr-radius-pill);padding:0 var(--mgr-space-8);line-height:var(--mgr-line-height-snug)}
+
+/* theme control: three states, and the host decides, never a component */
+.themes{border:0;margin:0;padding:0;display:flex;align-items:center;gap:var(--mgr-space-8)}
+.themes legend{float:left;margin-inline-end:var(--mgr-space-8);padding:0;
+  font-size:var(--mgr-font-size-xs);color:var(--mgr-color-text-secondary);text-transform:uppercase;
+  letter-spacing:var(--mgr-tracking-wide)}
+.segmented{display:inline-flex;border:var(--mgr-size-border) solid var(--mgr-color-border-control);
+  border-radius:var(--mgr-radius-md);overflow:hidden;background:var(--mgr-color-surface-base)}
+.segmented button{font:inherit;font-size:var(--mgr-font-size-sm);color:var(--mgr-color-text-secondary);
+  background:transparent;border:0;padding:var(--mgr-space-4) var(--mgr-space-12);cursor:pointer;
+  min-height:var(--mgr-size-control-sm)}
+.segmented button+button{border-inline-start:var(--mgr-size-border) solid var(--mgr-color-border-subtle)}
+.segmented button:hover{background:var(--mgr-color-surface-hover);color:var(--mgr-color-text-primary)}
+.segmented button[aria-pressed='true']{background:var(--mgr-color-accent-subtle);
+  color:var(--mgr-color-accent-on-subtle);font-weight:var(--mgr-font-weight-semibold)}
+
+main{padding-block:var(--mgr-space-40) var(--mgr-space-64)}
+.hero{max-width:var(--mgr-size-measure)}
+h1{font-size:var(--mgr-font-size-3xl);line-height:var(--mgr-line-height-tight);
+  letter-spacing:var(--mgr-tracking-tight);margin:0 0 var(--mgr-space-12)}
+.lead{font-size:var(--mgr-font-size-xl);line-height:var(--mgr-line-height-snug);
+  color:var(--mgr-color-text-secondary);margin:0}
+.meta{margin:var(--mgr-space-16) 0 0;font-size:var(--mgr-font-size-sm);
+  color:var(--mgr-color-text-secondary);font-variant-numeric:tabular-nums}
+
+/* the contents rail behaves like an index: it is where a reader looks for one */
+.layout{display:grid;gap:var(--mgr-space-32);margin-top:var(--mgr-space-40)}
+@media (width>=1024px){.layout{grid-template-columns:var(--mgr-size-sidebar) minmax(0,1fr);
+  gap:var(--mgr-space-48);align-items:start}}
+.rail{align-self:start}
+@media (width>=1024px){.rail{position:sticky;top:calc(var(--mgr-space-64) + var(--mgr-space-2))}}
+.rail h2{font-size:var(--mgr-font-size-xs);text-transform:uppercase;letter-spacing:var(--mgr-tracking-wide);
+  color:var(--mgr-color-text-secondary);font-weight:var(--mgr-font-weight-semibold);
+  margin:0 0 var(--mgr-space-8);padding-bottom:var(--mgr-space-8);
+  border-bottom:var(--mgr-size-border) solid var(--mgr-color-border-subtle)}
+.rail ol{list-style:none;margin:0;padding:0;font-size:var(--mgr-font-size-md);
+  line-height:var(--mgr-line-height-normal)}
+/* Between the phone and the two-column layout the index is the only thing on the
+   page: two columns keep it a glance instead of a scroll. */
+@media (width>=768px) and (width<1024px){
+  .rail ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--mgr-space-24)} }
+.rail a{display:block;padding:var(--mgr-space-4) var(--mgr-space-8);margin-inline-start:calc(-1 * var(--mgr-space-8));
+  border-radius:var(--mgr-radius-sm);color:var(--mgr-color-text-secondary);text-decoration:none}
+.rail a:hover{color:var(--mgr-color-text-primary);background:var(--mgr-color-surface-hover)}
+
+article{min-width:0;max-width:calc(var(--mgr-size-measure) + var(--mgr-space-64))}
+section{padding-block:var(--mgr-space-32);border-top:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  scroll-margin-top:var(--mgr-space-64)}
+section:first-of-type{border-top:0;padding-top:0}
+h2{font-size:var(--mgr-font-size-2xl);line-height:var(--mgr-line-height-tight);
+  letter-spacing:var(--mgr-tracking-tight);margin:0 0 var(--mgr-space-8);scroll-margin-top:var(--mgr-space-64)}
+h3{font-size:var(--mgr-font-size-xl);line-height:var(--mgr-line-height-snug);margin:var(--mgr-space-24) 0 var(--mgr-space-8)}
+p{margin:0 0 var(--mgr-space-16);max-width:var(--mgr-size-measure)}
+.section__meta{color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-sm);margin:0 0 var(--mgr-space-24)}
+
+pre{background:var(--mgr-color-surface-sunken);color:var(--mgr-color-text-primary);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);border-radius:var(--mgr-radius-md);
+  padding:var(--mgr-space-16);overflow-x:auto;line-height:var(--mgr-line-height-normal);
+  margin:0 0 var(--mgr-space-16);font-size:var(--mgr-font-size-sm)}
+@media (width<768px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* A table stays a table. Squeezing the columns to fit a 375 px screen breaks a
+   variable name into four lines and splits a hex value in half; a horizontal
+   scroll on the wrapper keeps the columns readable and the page inside the
+   viewport. The width is derived from the space scale, not typed. */
+.table-wrap{overflow-x:auto;margin:0 0 var(--mgr-space-16);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);border-radius:var(--mgr-radius-md)}
+table{border-collapse:collapse;width:100%;min-width:calc(var(--mgr-space-64) * 9);
+  font-size:var(--mgr-font-size-sm);line-height:var(--mgr-line-height-snug)}
+caption{text-align:left;color:var(--mgr-color-text-secondary);padding:var(--mgr-space-12) var(--mgr-space-12);
+  border-bottom:var(--mgr-size-border) solid var(--mgr-color-border-subtle);background:var(--mgr-color-surface-base)}
+th,td{border-bottom:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-inline-start:0;padding:var(--mgr-space-8) var(--mgr-space-12);text-align:left;vertical-align:top}
+tr:last-child>th,tr:last-child>td{border-bottom:0}
+thead th{background:var(--mgr-color-surface-sunken);font-weight:var(--mgr-font-weight-semibold);
+  white-space:nowrap}
+tbody th{font-weight:var(--mgr-font-weight-regular);text-align:left}
+td.value{vertical-align:middle;word-break:normal;overflow-wrap:break-word}
+td.value code{white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;color:var(--mgr-color-text-primary)}
+td.source,span.role{color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-xs)}
+td.source code{word-break:break-word}
+#token-table th:nth-child(1){width:44%}
+#token-table th:nth-child(2){width:26%}
+#token-table th:nth-child(3){width:30%}
+/* colour and shadow: the variable name is the longest string on the page, so it
+   gets the room the swatch and the two hex values do not need */
+.table--tokens th:nth-child(1){width:42%}
+.table--tokens th:nth-child(2),.table--tokens th:nth-child(3){width:20%}
+.table--tokens th:nth-child(4){width:18%}
+.pair-role{display:block;margin-top:var(--mgr-space-2);font-weight:var(--mgr-font-weight-regular);
+  color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-xs);max-width:38ch}
+.swatch{display:inline-block;width:var(--mgr-size-icon-md);height:var(--mgr-size-icon-md);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-strong);border-radius:var(--mgr-radius-sm);
+  vertical-align:-.2rem;margin-inline-end:var(--mgr-space-6)}
+.copy{font:inherit;background:none;border:0;padding:0;color:var(--mgr-color-accent-base);cursor:pointer;text-align:left}
+.copy:hover code{text-decoration:underline;text-decoration-thickness:var(--mgr-size-focus-ring)}
+
+/* one screen, built only with tokens */
+.screen{display:grid;gap:var(--mgr-space-24)}
+@media (width>=768px){.screen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--mgr-color-surface-raised);border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-radius:var(--mgr-radius-md);padding:var(--mgr-space-24);box-shadow:var(--mgr-shadow-xs)}
+.card h3{margin:0 0 var(--mgr-space-12)}
+.card p{color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-md)}
+.banner{display:flex;gap:var(--mgr-space-8);align-items:flex-start;background:var(--mgr-color-status-danger-surface);
+  border:var(--mgr-size-border) solid var(--mgr-color-status-danger-border);border-radius:var(--mgr-radius-md);
+  padding:var(--mgr-space-12) var(--mgr-space-16);margin-bottom:var(--mgr-space-16)}
+.banner strong{display:block;color:var(--mgr-color-status-danger-ink);font-size:var(--mgr-font-size-md)}
+.banner p{margin:0;color:var(--mgr-color-text-primary);font-size:var(--mgr-font-size-sm);max-width:none}
+.field{margin-bottom:var(--mgr-space-16)}
+label{display:block;font-weight:var(--mgr-font-weight-semibold);font-size:var(--mgr-font-size-md);
+  margin-bottom:var(--mgr-space-4)}
+input[type=text],input[type=search]{width:100%;font:inherit;font-size:var(--mgr-font-size-md);
+  color:var(--mgr-color-text-primary);background:var(--mgr-color-surface-base);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-control);border-radius:var(--mgr-radius-md);
+  padding:var(--mgr-space-6) var(--mgr-space-12);min-height:var(--mgr-size-control-md)}
+.field--invalid input{border-color:var(--mgr-color-status-danger-ink);
+  box-shadow:inset 0 0 0 var(--mgr-size-border) var(--mgr-color-status-danger-ink)}
+.hint{font-size:var(--mgr-font-size-sm);color:var(--mgr-color-text-secondary);
+  margin:var(--mgr-space-4) 0 0;max-width:none}
+.error{font-size:var(--mgr-font-size-sm);color:var(--mgr-color-status-danger-ink);
+  font-weight:var(--mgr-font-weight-semibold);margin:var(--mgr-space-4) 0 0}
+.btn{font:inherit;font-size:var(--mgr-font-size-md);font-weight:var(--mgr-font-weight-semibold);
+  color:var(--mgr-color-text-on-accent);background:var(--mgr-color-accent-base);border:0;
+  border-radius:var(--mgr-radius-md);padding:0 var(--mgr-space-16);min-height:var(--mgr-size-control-md);
+  cursor:pointer}
+.btn:hover{background:var(--mgr-color-accent-hover)}
+.btn:active{background:var(--mgr-color-accent-active)}
+.btn.ghost{background:transparent;color:var(--mgr-color-accent-base);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-control)}
+.btn.ghost:hover{background:var(--mgr-color-surface-hover);color:var(--mgr-color-accent-hover)}
+.empty{border:var(--mgr-size-border) dashed var(--mgr-color-border-strong);
+  border-radius:var(--mgr-radius-md);padding:var(--mgr-space-24);text-align:center;
+  color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-md)}
+.empty p{margin:0 0 var(--mgr-space-8);max-width:none}
+.empty p:last-child{margin-bottom:0}
+
+/* specimens */
+.spec{border-top:var(--mgr-size-border) solid var(--mgr-color-border-subtle);padding-block:var(--mgr-space-8)}
+.spec:first-of-type{border-top:0}
+.spec__name{color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-xs)}
+.spec__sample{margin:var(--mgr-space-2) 0 0;line-height:var(--mgr-line-height-tight);
+  letter-spacing:var(--mgr-tracking-tight);max-width:none}
+ul.scale{list-style:none;margin:0 0 var(--mgr-space-16);padding:0;font-size:var(--mgr-font-size-sm)}
+ul.scale li{display:flex;align-items:center;gap:var(--mgr-space-12);padding-block:var(--mgr-space-4);flex-wrap:wrap}
+ul.scale code{color:var(--mgr-color-text-secondary);min-width:9.5rem}
+.space-bar{display:inline-block;height:var(--mgr-space-8);background:var(--mgr-color-accent-base);
+  border-radius:var(--mgr-radius-sm);min-width:var(--mgr-size-border)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--mgr-space-16);margin-bottom:var(--mgr-space-24)}
+.chip{display:grid;justify-items:center;gap:var(--mgr-space-4);font-size:var(--mgr-font-size-xs);
+  color:var(--mgr-color-text-secondary);min-width:5.5rem}
+.chip__box{display:block;width:var(--mgr-space-48);height:var(--mgr-space-48);
+  background:var(--mgr-color-surface-sunken);border:var(--mgr-size-border) solid var(--mgr-color-border-strong)}
+.elevation{display:grid;gap:var(--mgr-space-16)}
+@media (width>=768px){.elevation{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.raised{background:var(--mgr-color-surface-raised);border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-radius:var(--mgr-radius-md);padding:var(--mgr-space-16);font-size:var(--mgr-font-size-sm);
+  color:var(--mgr-color-text-secondary)}
+.raised strong{display:block;color:var(--mgr-color-text-primary);margin-bottom:var(--mgr-space-4)}
+.raised p{margin:0;font-family:var(--mgr-font-family-mono);font-size:var(--mgr-font-size-xs);
+  word-break:break-word;max-width:none}
+
+.toolbar{display:grid;gap:var(--mgr-space-8);margin-bottom:var(--mgr-space-16)}
+@media (width>=768px){.toolbar{grid-template-columns:minmax(0,20rem) minmax(0,1fr);align-items:end}}
+.status{margin:0;color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-sm);
+  min-height:var(--mgr-line-height-normal);max-width:none}
+[hidden]{display:none!important}
+footer{border-top:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  padding-block:var(--mgr-space-24);color:var(--mgr-color-text-secondary);
+  font-size:var(--mgr-font-size-sm)}
+footer p{margin:0 0 var(--mgr-space-4);max-width:var(--mgr-size-measure)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead__inner">
+    <p class="brand">
+      <span class="brand__product">Ixaya Manager</span>
+      <span class="brand__what">design tokens</span>
+      <span class="pill">{{VERSION}}</span>
+    </p>
+    <fieldset class="themes">
+      <legend>Theme</legend>
+      <div class="segmented" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </fieldset>
+  </div>
+</header>
+
+<main id="main" class="shell" tabindex="-1">
+  <div class="hero">
+    <h1>The visual contract of Ixaya Manager</h1>
+    <p class="lead">The interface is written twice — Vue and React — and it has to look the same in both. These tokens are the contract: one JSON file with the colour, typography, space, radius, shadow, motion and breakpoints of the product, generated into CSS custom properties and into TypeScript. Change a value once and both implementations change with it.</p>
+    <p class="meta">{{TOKEN_COUNT}} CSS custom properties · {{PAIR_COUNT}} contrast pairs → {{MEASUREMENT_COUNT}} measurements · MIT · generated from <code>tokens/tokens.json</code></p>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-labelledby="contents-title">
+      <h2 id="contents-title">Contents</h2>
+      <ol>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#screen">One screen</a></li>
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#type">Type</a></li>
+        <li><a href="#space">Space and elevation</a></li>
+        <li><a href="#motion">Motion</a></li>
+        <li><a href="#breakpoints">Breakpoints</a></li>
+        <li><a href="#tokens">Tokens table</a></li>
+        <li><a href="#contrast">Contrast, measured</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="install">
+        <h2>Install</h2>
+        <p class="section__meta">No runtime dependencies, no framework in the tree: this package is what both implementations read, so neither of them owns it.</p>
+<pre><code>npm install @ixaya/manager-design-tokens
+
+# the custom properties, --mgr-*
+import '@ixaya/manager-design-tokens/css';
+
+# the same values, for code that paints outside CSS
+import { tokens, cssVariables } from '@ixaya/manager-design-tokens';</code></pre>
+        <p>A component asks for a role, never for a hue: <code>var(--mgr-color-text-secondary)</code>, not <code>#4c5560</code>. If a component needs a value that is not here, the value belongs in <code>tokens/tokens.json</code> first.</p>
+      </section>
+
+      <section id="themes">
+        <h2>Themes</h2>
+        <p class="section__meta">Light and dark are resolved in the token, not filtered in a component.</p>
+        <p>Three ways in, and no component asks which one is on. The OS preference applies when the page sets no attribute; <code>data-theme="dark"</code> or <code>data-theme="light"</code> on <code>&lt;html&gt;</code> — or on any subtree — forces a theme, so a host can theme one region without forking a component. <code>color-scheme</code> is set with each theme, so native controls follow.</p>
+        <p>The control in the header is the host's: it writes the attribute and remembers the choice. The package stores nothing. Under <code>prefers-reduced-motion: reduce</code> the generated CSS turns every duration down to 1 ms, and no component has to remember it.</p>
+      </section>
+
+      <section id="screen">
+        <h2>One screen, built only with tokens</h2>
+        <p class="section__meta">Sign-in form, error banner, primary action and the empty state — the same markup decisions in both implementations, because both read these values.</p>
+        <div class="screen">
+          <form class="card" onsubmit="return false">
+            <h3>Sign in</h3>
+            <div class="banner" role="alert">
+              <span aria-hidden="true">!</span>
+              <div>
+                <strong>That password is not correct.</strong>
+                <p>Check the last character and try again, or reset it.</p>
+              </div>
+            </div>
+            <div class="field field--invalid">
+              <label for="demo-password">Password</label>
+              <input id="demo-password" type="password" value="correcthorse" aria-invalid="true" aria-describedby="demo-password-error">
+              <p class="error" id="demo-password-error">Use at least 12 characters.</p>
+            </div>
+            <div class="field">
+              <label for="demo-user">User</label>
+              <input id="demo-user" type="text" value="gmoya" aria-describedby="demo-user-hint">
+              <p class="hint" id="demo-user-hint">The same account you use in the panel.</p>
+            </div>
+            <button class="btn" type="submit">Sign in</button>
+          </form>
+          <div class="card">
+            <h3>No modules yet</h3>
+            <p>This project has no modules installed. A module adds pages, endpoints and migrations at once.</p>
+            <div class="empty" role="status">
+              <p><strong>Nothing to show</strong></p>
+              <p>Install a module to see it listed here.</p>
+              <p><button class="btn ghost" type="button">Browse modules</button></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="colour">
+        <h2>Colour</h2>
+        <p class="section__meta">Semantic roles, not hues: a component asks for <code>text.secondary</code>, never for <code>blue-500</code>. The values are the identity <code>manager.ixaya.org</code> already publishes; dark inverts the same hues.</p>
+        <div class="table-wrap">
+          <table id="token-table-colour" class="table--tokens">
+            <caption>Colour roles, both themes, and where the role lives in the JSON</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+{{COLOUR_ROWS}}
+            </tbody>
+          </table>
+        </div>
+        <h3>Elevation is themed too</h3>
+        <div class="table-wrap">
+          <table class="table--tokens">
+            <caption>Shadows: the same name, a value that works on each background</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+{{SHADOW_ROWS}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="type">
+        <h2>Type</h2>
+        <p class="section__meta">System stacks, no webfont: the site ships no font file and neither does this package. Seven sizes, four line heights, three weights.</p>
+{{TYPE_SPECIMENS}}
+      </section>
+
+      <section id="space">
+        <h2>Space and elevation</h2>
+        <p class="section__meta">A 4 px-derived scale named after its value, so <code>--mgr-space-16</code> is 16 px and nobody has to count steps.</p>
+        <ul class="scale">
+{{SPACE_SCALE}}
+        </ul>
+        <h3>Radius</h3>
+        <p>One radius carries the product; the others exist because a pill and a 10 px panel are different objects, not because a scale looked good.</p>
+        <div class="chips">
+{{RADIUS_CHIPS}}
+        </div>
+        <h3>Shadows</h3>
+        <p>Only for things that leave the page plane. A card on paper gets a hairline, not a shadow.</p>
+        <div class="elevation">
+{{SHADOW_CARDS}}
+        </div>
+      </section>
+
+      <section id="motion">
+        <h2>Motion</h2>
+        <p class="section__meta">A transition explains where an element came from; it never decorates. The durations and the easings are tokens, and the substitution for a reader who asked for less motion is generated, not delegated to each component.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Duration and easing, and what the generated stylesheet substitutes when the reader asks for less motion</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Value</th><th scope="col">With reduced motion</th></tr></thead>
+            <tbody>
+{{MOTION_ROWS}}
+            </tbody>
+          </table>
+        </div>
+        <p>Every duration becomes 1 ms — not 0, so <code>transitionend</code> still fires and a component listening to it does not hang. This is the block the generated stylesheet ships, once:</p>
+<pre><code>{{MOTION_REDUCED}}</code></pre>
+        <p>This reference page deliberately animates nothing of its own, including the theme switch: a themed colour in transition is a colour at an unmeasured ratio for the length of the transition, and a cross-fade would paint new ink onto old paper. Motion belongs to the component, where it is one decision the design system already made.</p>
+      </section>
+
+      <section id="breakpoints">
+        <h2>Breakpoints</h2>
+        <p class="section__meta">Mobile first. The tokens publish the values; the query is written with the same number.</p>
+        <ul class="scale">
+{{BREAKPOINTS}}
+        </ul>
+        <p id="breakpoint-readout" role="status" aria-live="polite">Measuring the viewport…</p>
+      </section>
+
+      <section id="tokens">
+        <h2>Every other token</h2>
+        <p class="section__meta">The {{REFERENCE_COUNT}} variables that do not change between themes. Colour and shadow are above, because they do.</p>
+        <div class="toolbar">
+          <div>
+            <label for="token-filter">Filter tokens</label>
+            <input id="token-filter" type="search" placeholder="space, radius, focus…" autocomplete="off" aria-describedby="token-status">
+          </div>
+          <p class="status" id="token-status" role="status" aria-live="polite">Showing all {{REFERENCE_COUNT}} tokens.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="token-table">
+            <caption>Typography, space, radius, breakpoint, size and stacking order</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+{{REFERENCE_ROWS}}
+            </tbody>
+          </table>
+        </div>
+        <div class="empty" id="token-empty" role="status" hidden>
+          <p><strong>No token matches that filter</strong></p>
+          <p>Try <em>space</em>, <em>radius</em>, <em>focus</em> or <em>control</em>.</p>
+        </div>
+      </section>
+
+      <section id="contrast">
+        <h2>Contrast, measured</h2>
+        <p class="section__meta">{{PAIR_COUNT}} pairs × 2 themes = {{MEASUREMENT_COUNT}} measurements · WCAG 2.2 AA: 4.5:1 for text, 3:1 for the boundary of a control and for a focus indicator. All {{MEASUREMENT_COUNT}} pass — a pair below its minimum stops <code>npm run build</code> before anything is written, so a failing pairing cannot reach this page. Tightest margin today: {{TIGHTEST}}.</p>
+        <p class="section__meta">Role names map to variables in kebab case: <code>text.primary</code> is <code>--mgr-color-text-primary</code>. Ratios are shown as numbers, not as red and green, so the reading does not depend on a hue.</p>
+        <div class="table-wrap">
+          <table id="contrast-table">
+            <caption>Every foreground/background pair the product needs, measured in both themes</caption>
+            <thead>
+{{CONTRAST_HEAD}}
+            </thead>
+            <tbody>
+{{CONTRAST_BODY}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="shell">
+    <p>@ixaya/manager-design-tokens {{VERSION}} · MIT · <a href="https://github.com/Ixaya/manager-design-tokens">repository</a></p>
+    <p>Generated from <code>tokens/tokens.json</code> by <code>scripts/build.mjs</code>; every table on this page is built from that JSON on each build, and <code>npm run check</code> fails when a committed file falls behind it.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const STORAGE = 'ixaya-manager-theme';
+  const choices = [...document.querySelectorAll('[data-theme-choice]')];
+  const system = matchMedia('(prefers-color-scheme: dark)');
+
+  const stored = () => {
+    try { return localStorage.getItem(STORAGE); } catch { return null; }
+  };
+  const save = (value) => {
+    try { value === 'system' ? localStorage.removeItem(STORAGE) : localStorage.setItem(STORAGE, value); } catch { /* private mode */ }
+  };
+  const active = () => stored() ?? 'system';
+  const paintChoices = () => {
+    for (const button of choices) button.setAttribute('aria-pressed', String(button.dataset.themeChoice === active()));
+  };
+  const apply = () => {
+    const choice = active();
+    if (choice === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', choice);
+    paintChoices();
+  };
+  apply();
+  for (const button of choices) {
+    button.addEventListener('click', () => { save(button.dataset.themeChoice); apply(); });
+  }
+  system.addEventListener('change', () => { if (active() === 'system') apply(); });
+
+  /* filter: a table that can be searched, and says so when nothing matches */
+  const status = document.getElementById('token-status');
+  const filter = document.getElementById('token-filter');
+  const rows = [...document.querySelectorAll('#token-table tbody tr')];
+  const empty = document.getElementById('token-empty');
+  const table = document.getElementById('token-table');
+  filter.addEventListener('input', () => {
+    const query = filter.value.trim().toLowerCase();
+    let shown = 0;
+    for (const row of rows) {
+      const match = !query || row.dataset.search.includes(query);
+      row.hidden = !match;
+      if (match) shown += 1;
+    }
+    empty.hidden = shown !== 0;
+    table.closest('.table-wrap').hidden = shown === 0;
+    status.textContent = query
+      ? shown + ' of ' + rows.length + ' tokens match “' + filter.value.trim() + '”.'
+      : 'Showing all ' + rows.length + ' tokens.';
+  });
+
+  /* copying a name is the most common thing a reader does here */
+  for (const button of document.querySelectorAll('.copy')) {
+    button.addEventListener('click', async () => {
+      const name = button.dataset.var;
+      const text = 'var(' + name + ')';
+      const legacy = () => {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        return ok;
+      };
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied ' + text;
+      } catch {
+        status.textContent = legacy()
+          ? 'Copied ' + text
+          : 'This browser blocks the clipboard. Select the name and copy it by hand: ' + text;
+      }
+    });
+  }
+
+  /* the breakpoint readout: proves the published values are the ones in use */
+  const readout = document.getElementById('breakpoint-readout');
+  const md = matchMedia('(width >= 768px)');
+  const lg = matchMedia('(width >= 1024px)');
+  const measure = () => {
+    const band = lg.matches ? 'lg and up (≥1024px)' : md.matches ? 'md and up (≥768px)' : 'below md (<768px)';
+    readout.textContent = window.innerWidth + 'px wide — ' + band + '; ' +
+      (md.matches ? 'two columns' : 'one column') + (lg.matches ? ', contents rail visible.' : ', contents above the text.');
+  };
+  measure();
+  addEventListener('resize', measure);
+})();
+</script>
+</body>
+</html>

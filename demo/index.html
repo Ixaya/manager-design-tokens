@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@ixaya/manager-design-tokens 0.1.0 · reference</title>
+<meta name="description" content="The design tokens of Ixaya Manager: the colour, type, space, motion and breakpoint contract the Vue and the React implementation both read. Every value and every contrast ratio on this page is generated from tokens/tokens.json.">
+<link rel="stylesheet" href="./tokens.css">
+<script>
+/* Before the first paint, so a shared link or a screenshot does not flash the
+   wrong theme. ?theme=light|dark makes a capture reproducible; the choice is kept
+   for the rest of the visit, and the control in the masthead still owns it. */
+(() => {
+  const fromUrl = new URLSearchParams(location.search).get('theme');
+  if (fromUrl !== 'light' && fromUrl !== 'dark') return;
+  document.documentElement.dataset.theme = fromUrl;
+  try { localStorage.setItem('ixaya-manager-theme', fromUrl); } catch { /* private mode */ }
+})();
+</script>
+<style>
+/* Everything below is built from the tokens: no literal colour, size, radius or
+   duration. If a value is needed here, it belongs in tokens/tokens.json first. */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mgr-color-surface-base);color:var(--mgr-color-text-primary);
+  font-family:var(--mgr-font-family-sans);font-size:var(--mgr-font-size-lg);
+  line-height:var(--mgr-line-height-relaxed);text-rendering:optimizeLegibility}
+.skip{position:absolute;left:var(--mgr-space-16);top:var(--mgr-space-16);z-index:var(--mgr-z-toast);
+  transform:translateY(-200%);background:var(--mgr-color-surface-raised);color:var(--mgr-color-text-primary);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-control);border-radius:var(--mgr-radius-md);
+  padding:var(--mgr-space-8) var(--mgr-space-16)}
+.skip:focus{transform:none}
+/* No element of this page transitions a colour that comes from a token: a themed
+   colour in transition is a colour at an unmeasured ratio for the length of the
+   transition, and a theme switch would cross-fade new ink onto old paper. Motion
+   is documented below and applied by the components, not by the reference page. */
+:focus-visible{outline:var(--mgr-size-focus-ring) solid var(--mgr-color-border-focus);
+  outline-offset:var(--mgr-size-focus-offset);border-radius:var(--mgr-radius-sm)}
+a{color:var(--mgr-color-accent-base);text-decoration-thickness:var(--mgr-size-border);text-underline-offset:.18em}
+a:hover{color:var(--mgr-color-accent-hover)}
+code,kbd{font-family:var(--mgr-font-family-mono);font-size:.9em}
+.shell{width:100%;max-width:var(--mgr-size-container);margin-inline:auto;padding-inline:var(--mgr-space-24)}
+@media (width>=768px){.shell{padding-inline:var(--mgr-space-32)}}
+
+/* masthead: a rule, a name, a control — nothing floating */
+.masthead{border-bottom:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  background:var(--mgr-color-surface-base);position:sticky;top:0;z-index:var(--mgr-z-sticky)}
+.masthead__inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:var(--mgr-space-8) var(--mgr-space-24);padding-block:var(--mgr-space-12)}
+.brand{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--mgr-space-8);margin:0;
+  font-weight:var(--mgr-font-weight-semibold);letter-spacing:var(--mgr-tracking-tight)}
+.brand__product{font-size:var(--mgr-font-size-md)}
+.brand__what{font-weight:var(--mgr-font-weight-regular);color:var(--mgr-color-text-secondary);
+  font-size:var(--mgr-font-size-sm)}
+.pill{font-family:var(--mgr-font-family-mono);font-size:var(--mgr-font-size-xs);
+  color:var(--mgr-color-text-secondary);border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-radius:var(--mgr-radius-pill);padding:0 var(--mgr-space-8);line-height:var(--mgr-line-height-snug)}
+
+/* theme control: three states, and the host decides, never a component */
+.themes{border:0;margin:0;padding:0;display:flex;align-items:center;gap:var(--mgr-space-8)}
+.themes legend{float:left;margin-inline-end:var(--mgr-space-8);padding:0;
+  font-size:var(--mgr-font-size-xs);color:var(--mgr-color-text-secondary);text-transform:uppercase;
+  letter-spacing:var(--mgr-tracking-wide)}
+.segmented{display:inline-flex;border:var(--mgr-size-border) solid var(--mgr-color-border-control);
+  border-radius:var(--mgr-radius-md);overflow:hidden;background:var(--mgr-color-surface-base)}
+.segmented button{font:inherit;font-size:var(--mgr-font-size-sm);color:var(--mgr-color-text-secondary);
+  background:transparent;border:0;padding:var(--mgr-space-4) var(--mgr-space-12);cursor:pointer;
+  min-height:var(--mgr-size-control-sm)}
+.segmented button+button{border-inline-start:var(--mgr-size-border) solid var(--mgr-color-border-subtle)}
+.segmented button:hover{background:var(--mgr-color-surface-hover);color:var(--mgr-color-text-primary)}
+.segmented button[aria-pressed='true']{background:var(--mgr-color-accent-subtle);
+  color:var(--mgr-color-accent-on-subtle);font-weight:var(--mgr-font-weight-semibold)}
+
+main{padding-block:var(--mgr-space-40) var(--mgr-space-64)}
+.hero{max-width:var(--mgr-size-measure)}
+h1{font-size:var(--mgr-font-size-3xl);line-height:var(--mgr-line-height-tight);
+  letter-spacing:var(--mgr-tracking-tight);margin:0 0 var(--mgr-space-12)}
+.lead{font-size:var(--mgr-font-size-xl);line-height:var(--mgr-line-height-snug);
+  color:var(--mgr-color-text-secondary);margin:0}
+.meta{margin:var(--mgr-space-16) 0 0;font-size:var(--mgr-font-size-sm);
+  color:var(--mgr-color-text-secondary);font-variant-numeric:tabular-nums}
+
+/* the contents rail behaves like an index: it is where a reader looks for one */
+.layout{display:grid;gap:var(--mgr-space-32);margin-top:var(--mgr-space-40)}
+@media (width>=1024px){.layout{grid-template-columns:var(--mgr-size-sidebar) minmax(0,1fr);
+  gap:var(--mgr-space-48);align-items:start}}
+.rail{align-self:start}
+@media (width>=1024px){.rail{position:sticky;top:calc(var(--mgr-space-64) + var(--mgr-space-2))}}
+.rail h2{font-size:var(--mgr-font-size-xs);text-transform:uppercase;letter-spacing:var(--mgr-tracking-wide);
+  color:var(--mgr-color-text-secondary);font-weight:var(--mgr-font-weight-semibold);
+  margin:0 0 var(--mgr-space-8);padding-bottom:var(--mgr-space-8);
+  border-bottom:var(--mgr-size-border) solid var(--mgr-color-border-subtle)}
+.rail ol{list-style:none;margin:0;padding:0;font-size:var(--mgr-font-size-md);
+  line-height:var(--mgr-line-height-normal)}
+/* Between the phone and the two-column layout the index is the only thing on the
+   page: two columns keep it a glance instead of a scroll. */
+@media (width>=768px) and (width<1024px){
+  .rail ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--mgr-space-24)} }
+.rail a{display:block;padding:var(--mgr-space-4) var(--mgr-space-8);margin-inline-start:calc(-1 * var(--mgr-space-8));
+  border-radius:var(--mgr-radius-sm);color:var(--mgr-color-text-secondary);text-decoration:none}
+.rail a:hover{color:var(--mgr-color-text-primary);background:var(--mgr-color-surface-hover)}
+
+article{min-width:0;max-width:calc(var(--mgr-size-measure) + var(--mgr-space-64))}
+section{padding-block:var(--mgr-space-32);border-top:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  scroll-margin-top:var(--mgr-space-64)}
+section:first-of-type{border-top:0;padding-top:0}
+h2{font-size:var(--mgr-font-size-2xl);line-height:var(--mgr-line-height-tight);
+  letter-spacing:var(--mgr-tracking-tight);margin:0 0 var(--mgr-space-8);scroll-margin-top:var(--mgr-space-64)}
+h3{font-size:var(--mgr-font-size-xl);line-height:var(--mgr-line-height-snug);margin:var(--mgr-space-24) 0 var(--mgr-space-8)}
+p{margin:0 0 var(--mgr-space-16);max-width:var(--mgr-size-measure)}
+.section__meta{color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-sm);margin:0 0 var(--mgr-space-24)}
+
+pre{background:var(--mgr-color-surface-sunken);color:var(--mgr-color-text-primary);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);border-radius:var(--mgr-radius-md);
+  padding:var(--mgr-space-16);overflow-x:auto;line-height:var(--mgr-line-height-normal);
+  margin:0 0 var(--mgr-space-16);font-size:var(--mgr-font-size-sm)}
+@media (width<768px){pre{white-space:pre-wrap;overflow-wrap:anywhere}}
+
+/* A table stays a table. Squeezing the columns to fit a 375 px screen breaks a
+   variable name into four lines and splits a hex value in half; a horizontal
+   scroll on the wrapper keeps the columns readable and the page inside the
+   viewport. The width is derived from the space scale, not typed. */
+.table-wrap{overflow-x:auto;margin:0 0 var(--mgr-space-16);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);border-radius:var(--mgr-radius-md)}
+table{border-collapse:collapse;width:100%;min-width:calc(var(--mgr-space-64) * 9);
+  font-size:var(--mgr-font-size-sm);line-height:var(--mgr-line-height-snug)}
+caption{text-align:left;color:var(--mgr-color-text-secondary);padding:var(--mgr-space-12) var(--mgr-space-12);
+  border-bottom:var(--mgr-size-border) solid var(--mgr-color-border-subtle);background:var(--mgr-color-surface-base)}
+th,td{border-bottom:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-inline-start:0;padding:var(--mgr-space-8) var(--mgr-space-12);text-align:left;vertical-align:top}
+tr:last-child>th,tr:last-child>td{border-bottom:0}
+thead th{background:var(--mgr-color-surface-sunken);font-weight:var(--mgr-font-weight-semibold);
+  white-space:nowrap}
+tbody th{font-weight:var(--mgr-font-weight-regular);text-align:left}
+td.value{vertical-align:middle;word-break:normal;overflow-wrap:break-word}
+td.value code{white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;color:var(--mgr-color-text-primary)}
+td.source,span.role{color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-xs)}
+td.source code{word-break:break-word}
+#token-table th:nth-child(1){width:44%}
+#token-table th:nth-child(2){width:26%}
+#token-table th:nth-child(3){width:30%}
+/* colour and shadow: the variable name is the longest string on the page, so it
+   gets the room the swatch and the two hex values do not need */
+.table--tokens th:nth-child(1){width:42%}
+.table--tokens th:nth-child(2),.table--tokens th:nth-child(3){width:20%}
+.table--tokens th:nth-child(4){width:18%}
+.pair-role{display:block;margin-top:var(--mgr-space-2);font-weight:var(--mgr-font-weight-regular);
+  color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-xs);max-width:38ch}
+.swatch{display:inline-block;width:var(--mgr-size-icon-md);height:var(--mgr-size-icon-md);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-strong);border-radius:var(--mgr-radius-sm);
+  vertical-align:-.2rem;margin-inline-end:var(--mgr-space-6)}
+.copy{font:inherit;background:none;border:0;padding:0;color:var(--mgr-color-accent-base);cursor:pointer;text-align:left}
+.copy:hover code{text-decoration:underline;text-decoration-thickness:var(--mgr-size-focus-ring)}
+
+/* one screen, built only with tokens */
+.screen{display:grid;gap:var(--mgr-space-24)}
+@media (width>=768px){.screen{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--mgr-color-surface-raised);border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-radius:var(--mgr-radius-md);padding:var(--mgr-space-24);box-shadow:var(--mgr-shadow-xs)}
+.card h3{margin:0 0 var(--mgr-space-12)}
+.card p{color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-md)}
+.banner{display:flex;gap:var(--mgr-space-8);align-items:flex-start;background:var(--mgr-color-status-danger-surface);
+  border:var(--mgr-size-border) solid var(--mgr-color-status-danger-border);border-radius:var(--mgr-radius-md);
+  padding:var(--mgr-space-12) var(--mgr-space-16);margin-bottom:var(--mgr-space-16)}
+.banner strong{display:block;color:var(--mgr-color-status-danger-ink);font-size:var(--mgr-font-size-md)}
+.banner p{margin:0;color:var(--mgr-color-text-primary);font-size:var(--mgr-font-size-sm);max-width:none}
+.field{margin-bottom:var(--mgr-space-16)}
+label{display:block;font-weight:var(--mgr-font-weight-semibold);font-size:var(--mgr-font-size-md);
+  margin-bottom:var(--mgr-space-4)}
+input[type=text],input[type=search]{width:100%;font:inherit;font-size:var(--mgr-font-size-md);
+  color:var(--mgr-color-text-primary);background:var(--mgr-color-surface-base);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-control);border-radius:var(--mgr-radius-md);
+  padding:var(--mgr-space-6) var(--mgr-space-12);min-height:var(--mgr-size-control-md)}
+.field--invalid input{border-color:var(--mgr-color-status-danger-ink);
+  box-shadow:inset 0 0 0 var(--mgr-size-border) var(--mgr-color-status-danger-ink)}
+.hint{font-size:var(--mgr-font-size-sm);color:var(--mgr-color-text-secondary);
+  margin:var(--mgr-space-4) 0 0;max-width:none}
+.error{font-size:var(--mgr-font-size-sm);color:var(--mgr-color-status-danger-ink);
+  font-weight:var(--mgr-font-weight-semibold);margin:var(--mgr-space-4) 0 0}
+.btn{font:inherit;font-size:var(--mgr-font-size-md);font-weight:var(--mgr-font-weight-semibold);
+  color:var(--mgr-color-text-on-accent);background:var(--mgr-color-accent-base);border:0;
+  border-radius:var(--mgr-radius-md);padding:0 var(--mgr-space-16);min-height:var(--mgr-size-control-md);
+  cursor:pointer}
+.btn:hover{background:var(--mgr-color-accent-hover)}
+.btn:active{background:var(--mgr-color-accent-active)}
+.btn.ghost{background:transparent;color:var(--mgr-color-accent-base);
+  border:var(--mgr-size-border) solid var(--mgr-color-border-control)}
+.btn.ghost:hover{background:var(--mgr-color-surface-hover);color:var(--mgr-color-accent-hover)}
+.empty{border:var(--mgr-size-border) dashed var(--mgr-color-border-strong);
+  border-radius:var(--mgr-radius-md);padding:var(--mgr-space-24);text-align:center;
+  color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-md)}
+.empty p{margin:0 0 var(--mgr-space-8);max-width:none}
+.empty p:last-child{margin-bottom:0}
+
+/* specimens */
+.spec{border-top:var(--mgr-size-border) solid var(--mgr-color-border-subtle);padding-block:var(--mgr-space-8)}
+.spec:first-of-type{border-top:0}
+.spec__name{color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-xs)}
+.spec__sample{margin:var(--mgr-space-2) 0 0;line-height:var(--mgr-line-height-tight);
+  letter-spacing:var(--mgr-tracking-tight);max-width:none}
+ul.scale{list-style:none;margin:0 0 var(--mgr-space-16);padding:0;font-size:var(--mgr-font-size-sm)}
+ul.scale li{display:flex;align-items:center;gap:var(--mgr-space-12);padding-block:var(--mgr-space-4);flex-wrap:wrap}
+ul.scale code{color:var(--mgr-color-text-secondary);min-width:9.5rem}
+.space-bar{display:inline-block;height:var(--mgr-space-8);background:var(--mgr-color-accent-base);
+  border-radius:var(--mgr-radius-sm);min-width:var(--mgr-size-border)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--mgr-space-16);margin-bottom:var(--mgr-space-24)}
+.chip{display:grid;justify-items:center;gap:var(--mgr-space-4);font-size:var(--mgr-font-size-xs);
+  color:var(--mgr-color-text-secondary);min-width:5.5rem}
+.chip__box{display:block;width:var(--mgr-space-48);height:var(--mgr-space-48);
+  background:var(--mgr-color-surface-sunken);border:var(--mgr-size-border) solid var(--mgr-color-border-strong)}
+.elevation{display:grid;gap:var(--mgr-space-16)}
+@media (width>=768px){.elevation{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.raised{background:var(--mgr-color-surface-raised);border:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  border-radius:var(--mgr-radius-md);padding:var(--mgr-space-16);font-size:var(--mgr-font-size-sm);
+  color:var(--mgr-color-text-secondary)}
+.raised strong{display:block;color:var(--mgr-color-text-primary);margin-bottom:var(--mgr-space-4)}
+.raised p{margin:0;font-family:var(--mgr-font-family-mono);font-size:var(--mgr-font-size-xs);
+  word-break:break-word;max-width:none}
+
+.toolbar{display:grid;gap:var(--mgr-space-8);margin-bottom:var(--mgr-space-16)}
+@media (width>=768px){.toolbar{grid-template-columns:minmax(0,20rem) minmax(0,1fr);align-items:end}}
+.status{margin:0;color:var(--mgr-color-text-secondary);font-size:var(--mgr-font-size-sm);
+  min-height:var(--mgr-line-height-normal);max-width:none}
+[hidden]{display:none!important}
+footer{border-top:var(--mgr-size-border) solid var(--mgr-color-border-subtle);
+  padding-block:var(--mgr-space-24);color:var(--mgr-color-text-secondary);
+  font-size:var(--mgr-font-size-sm)}
+footer p{margin:0 0 var(--mgr-space-4);max-width:var(--mgr-size-measure)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="shell masthead__inner">
+    <p class="brand">
+      <span class="brand__product">Ixaya Manager</span>
+      <span class="brand__what">design tokens</span>
+      <span class="pill">0.1.0</span>
+    </p>
+    <fieldset class="themes">
+      <legend>Theme</legend>
+      <div class="segmented" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="system" aria-pressed="true">System</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </fieldset>
+  </div>
+</header>
+
+<main id="main" class="shell" tabindex="-1">
+  <div class="hero">
+    <h1>The visual contract of Ixaya Manager</h1>
+    <p class="lead">The interface is written twice — Vue and React — and it has to look the same in both. These tokens are the contract: one JSON file with the colour, typography, space, radius, shadow, motion and breakpoints of the product, generated into CSS custom properties and into TypeScript. Change a value once and both implementations change with it.</p>
+    <p class="meta">121 CSS custom properties · 29 contrast pairs → 58 measurements · MIT · generated from <code>tokens/tokens.json</code></p>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-labelledby="contents-title">
+      <h2 id="contents-title">Contents</h2>
+      <ol>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#themes">Themes</a></li>
+        <li><a href="#screen">One screen</a></li>
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#type">Type</a></li>
+        <li><a href="#space">Space and elevation</a></li>
+        <li><a href="#motion">Motion</a></li>
+        <li><a href="#breakpoints">Breakpoints</a></li>
+        <li><a href="#tokens">Tokens table</a></li>
+        <li><a href="#contrast">Contrast, measured</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <section id="install">
+        <h2>Install</h2>
+        <p class="section__meta">No runtime dependencies, no framework in the tree: this package is what both implementations read, so neither of them owns it.</p>
+<pre><code>npm install @ixaya/manager-design-tokens
+
+# the custom properties, --mgr-*
+import '@ixaya/manager-design-tokens/css';
+
+# the same values, for code that paints outside CSS
+import { tokens, cssVariables } from '@ixaya/manager-design-tokens';</code></pre>
+        <p>A component asks for a role, never for a hue: <code>var(--mgr-color-text-secondary)</code>, not <code>#4c5560</code>. If a component needs a value that is not here, the value belongs in <code>tokens/tokens.json</code> first.</p>
+      </section>
+
+      <section id="themes">
+        <h2>Themes</h2>
+        <p class="section__meta">Light and dark are resolved in the token, not filtered in a component.</p>
+        <p>Three ways in, and no component asks which one is on. The OS preference applies when the page sets no attribute; <code>data-theme="dark"</code> or <code>data-theme="light"</code> on <code>&lt;html&gt;</code> — or on any subtree — forces a theme, so a host can theme one region without forking a component. <code>color-scheme</code> is set with each theme, so native controls follow.</p>
+        <p>The control in the header is the host's: it writes the attribute and remembers the choice. The package stores nothing. Under <code>prefers-reduced-motion: reduce</code> the generated CSS turns every duration down to 1 ms, and no component has to remember it.</p>
+      </section>
+
+      <section id="screen">
+        <h2>One screen, built only with tokens</h2>
+        <p class="section__meta">Sign-in form, error banner, primary action and the empty state — the same markup decisions in both implementations, because both read these values.</p>
+        <div class="screen">
+          <form class="card" onsubmit="return false">
+            <h3>Sign in</h3>
+            <div class="banner" role="alert">
+              <span aria-hidden="true">!</span>
+              <div>
+                <strong>That password is not correct.</strong>
+                <p>Check the last character and try again, or reset it.</p>
+              </div>
+            </div>
+            <div class="field field--invalid">
+              <label for="demo-password">Password</label>
+              <input id="demo-password" type="password" value="correcthorse" aria-invalid="true" aria-describedby="demo-password-error">
+              <p class="error" id="demo-password-error">Use at least 12 characters.</p>
+            </div>
+            <div class="field">
+              <label for="demo-user">User</label>
+              <input id="demo-user" type="text" value="gmoya" aria-describedby="demo-user-hint">
+              <p class="hint" id="demo-user-hint">The same account you use in the panel.</p>
+            </div>
+            <button class="btn" type="submit">Sign in</button>
+          </form>
+          <div class="card">
+            <h3>No modules yet</h3>
+            <p>This project has no modules installed. A module adds pages, endpoints and migrations at once.</p>
+            <div class="empty" role="status">
+              <p><strong>Nothing to show</strong></p>
+              <p>Install a module to see it listed here.</p>
+              <p><button class="btn ghost" type="button">Browse modules</button></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="colour">
+        <h2>Colour</h2>
+        <p class="section__meta">Semantic roles, not hues: a component asks for <code>text.secondary</code>, never for <code>blue-500</code>. The values are the identity <code>manager.ixaya.org</code> already publishes; dark inverts the same hues.</p>
+        <div class="table-wrap">
+          <table id="token-table-colour" class="table--tokens">
+            <caption>Colour roles, both themes, and where the role lives in the JSON</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+<tr data-token="--mgr-color-surface-base" data-search="--mgr-color-surface-base color.surface.base colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-surface-base" title="Copy var(--mgr-color-surface-base)"><code>--mgr-color-surface-base</code></button></th><td class="value"><span class="swatch" style="background:#fcfbf8" aria-hidden="true"></span><code>#fcfbf8</code></td><td class="value"><span class="swatch" style="background:#0e1216" aria-hidden="true"></span><code>#0e1216</code></td><td class="source"><code>color.surface.base</code></td></tr>
+<tr data-token="--mgr-color-surface-sunken" data-search="--mgr-color-surface-sunken color.surface.sunken colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-surface-sunken" title="Copy var(--mgr-color-surface-sunken)"><code>--mgr-color-surface-sunken</code></button></th><td class="value"><span class="swatch" style="background:#f3f1ec" aria-hidden="true"></span><code>#f3f1ec</code></td><td class="value"><span class="swatch" style="background:#090c0f" aria-hidden="true"></span><code>#090c0f</code></td><td class="source"><code>color.surface.sunken</code></td></tr>
+<tr data-token="--mgr-color-surface-raised" data-search="--mgr-color-surface-raised color.surface.raised colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-surface-raised" title="Copy var(--mgr-color-surface-raised)"><code>--mgr-color-surface-raised</code></button></th><td class="value"><span class="swatch" style="background:#ffffff" aria-hidden="true"></span><code>#ffffff</code></td><td class="value"><span class="swatch" style="background:#171d24" aria-hidden="true"></span><code>#171d24</code></td><td class="source"><code>color.surface.raised</code></td></tr>
+<tr data-token="--mgr-color-surface-hover" data-search="--mgr-color-surface-hover color.surface.hover colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-surface-hover" title="Copy var(--mgr-color-surface-hover)"><code>--mgr-color-surface-hover</code></button></th><td class="value"><span class="swatch" style="background:#f0ede6" aria-hidden="true"></span><code>#f0ede6</code></td><td class="value"><span class="swatch" style="background:#1c232b" aria-hidden="true"></span><code>#1c232b</code></td><td class="source"><code>color.surface.hover</code></td></tr>
+<tr data-token="--mgr-color-surface-selected" data-search="--mgr-color-surface-selected color.surface.selected colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-surface-selected" title="Copy var(--mgr-color-surface-selected)"><code>--mgr-color-surface-selected</code></button></th><td class="value"><span class="swatch" style="background:#e6eef2" aria-hidden="true"></span><code>#e6eef2</code></td><td class="value"><span class="swatch" style="background:#16262f" aria-hidden="true"></span><code>#16262f</code></td><td class="source"><code>color.surface.selected</code></td></tr>
+<tr data-token="--mgr-color-surface-overlay" data-search="--mgr-color-surface-overlay color.surface.overlay colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-surface-overlay" title="Copy var(--mgr-color-surface-overlay)"><code>--mgr-color-surface-overlay</code></button></th><td class="value"><span class="swatch" style="background:rgba(9, 14, 18, 0.56)" aria-hidden="true"></span><code>rgba(9, 14, 18, 0.56)</code></td><td class="value"><span class="swatch" style="background:rgba(2, 4, 6, 0.68)" aria-hidden="true"></span><code>rgba(2, 4, 6, 0.68)</code></td><td class="source"><code>color.surface.overlay</code></td></tr>
+<tr data-token="--mgr-color-text-primary" data-search="--mgr-color-text-primary color.text.primary colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-text-primary" title="Copy var(--mgr-color-text-primary)"><code>--mgr-color-text-primary</code></button></th><td class="value"><span class="swatch" style="background:#11161b" aria-hidden="true"></span><code>#11161b</code></td><td class="value"><span class="swatch" style="background:#eef1f4" aria-hidden="true"></span><code>#eef1f4</code></td><td class="source"><code>color.text.primary</code></td></tr>
+<tr data-token="--mgr-color-text-secondary" data-search="--mgr-color-text-secondary color.text.secondary colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-text-secondary" title="Copy var(--mgr-color-text-secondary)"><code>--mgr-color-text-secondary</code></button></th><td class="value"><span class="swatch" style="background:#4c5560" aria-hidden="true"></span><code>#4c5560</code></td><td class="value"><span class="swatch" style="background:#b9c2cb" aria-hidden="true"></span><code>#b9c2cb</code></td><td class="source"><code>color.text.secondary</code></td></tr>
+<tr data-token="--mgr-color-text-tertiary" data-search="--mgr-color-text-tertiary color.text.tertiary colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-text-tertiary" title="Copy var(--mgr-color-text-tertiary)"><code>--mgr-color-text-tertiary</code></button></th><td class="value"><span class="swatch" style="background:#5c6874" aria-hidden="true"></span><code>#5c6874</code></td><td class="value"><span class="swatch" style="background:#939da7" aria-hidden="true"></span><code>#939da7</code></td><td class="source"><code>color.text.tertiary</code></td></tr>
+<tr data-token="--mgr-color-text-disabled" data-search="--mgr-color-text-disabled color.text.disabled colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-text-disabled" title="Copy var(--mgr-color-text-disabled)"><code>--mgr-color-text-disabled</code></button></th><td class="value"><span class="swatch" style="background:#959ca3" aria-hidden="true"></span><code>#959ca3</code></td><td class="value"><span class="swatch" style="background:#636d77" aria-hidden="true"></span><code>#636d77</code></td><td class="source"><code>color.text.disabled</code></td></tr>
+<tr data-token="--mgr-color-text-on-accent" data-search="--mgr-color-text-on-accent color.text.on-accent colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-text-on-accent" title="Copy var(--mgr-color-text-on-accent)"><code>--mgr-color-text-on-accent</code></button></th><td class="value"><span class="swatch" style="background:#ffffff" aria-hidden="true"></span><code>#ffffff</code></td><td class="value"><span class="swatch" style="background:#06131a" aria-hidden="true"></span><code>#06131a</code></td><td class="source"><code>color.text.on-accent</code></td></tr>
+<tr data-token="--mgr-color-text-on-solid" data-search="--mgr-color-text-on-solid color.text.on-solid colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-text-on-solid" title="Copy var(--mgr-color-text-on-solid)"><code>--mgr-color-text-on-solid</code></button></th><td class="value"><span class="swatch" style="background:#ffffff" aria-hidden="true"></span><code>#ffffff</code></td><td class="value"><span class="swatch" style="background:#06131a" aria-hidden="true"></span><code>#06131a</code></td><td class="source"><code>color.text.on-solid</code></td></tr>
+<tr data-token="--mgr-color-border-subtle" data-search="--mgr-color-border-subtle color.border.subtle colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-border-subtle" title="Copy var(--mgr-color-border-subtle)"><code>--mgr-color-border-subtle</code></button></th><td class="value"><span class="swatch" style="background:#d6d2ca" aria-hidden="true"></span><code>#d6d2ca</code></td><td class="value"><span class="swatch" style="background:#2a333c" aria-hidden="true"></span><code>#2a333c</code></td><td class="source"><code>color.border.subtle</code></td></tr>
+<tr data-token="--mgr-color-border-control" data-search="--mgr-color-border-control color.border.control colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-border-control" title="Copy var(--mgr-color-border-control)"><code>--mgr-color-border-control</code></button></th><td class="value"><span class="swatch" style="background:#7d838a" aria-hidden="true"></span><code>#7d838a</code></td><td class="value"><span class="swatch" style="background:#6f7d8a" aria-hidden="true"></span><code>#6f7d8a</code></td><td class="source"><code>color.border.control</code></td></tr>
+<tr data-token="--mgr-color-border-strong" data-search="--mgr-color-border-strong color.border.strong colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-border-strong" title="Copy var(--mgr-color-border-strong)"><code>--mgr-color-border-strong</code></button></th><td class="value"><span class="swatch" style="background:#8f8a80" aria-hidden="true"></span><code>#8f8a80</code></td><td class="value"><span class="swatch" style="background:#6f7d8a" aria-hidden="true"></span><code>#6f7d8a</code></td><td class="source"><code>color.border.strong</code></td></tr>
+<tr data-token="--mgr-color-border-focus" data-search="--mgr-color-border-focus color.border.focus colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-border-focus" title="Copy var(--mgr-color-border-focus)"><code>--mgr-color-border-focus</code></button></th><td class="value"><span class="swatch" style="background:#0e4a67" aria-hidden="true"></span><code>#0e4a67</code></td><td class="value"><span class="swatch" style="background:#6fb8dd" aria-hidden="true"></span><code>#6fb8dd</code></td><td class="source"><code>color.border.focus</code></td></tr>
+<tr data-token="--mgr-color-accent-base" data-search="--mgr-color-accent-base color.accent.base colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-accent-base" title="Copy var(--mgr-color-accent-base)"><code>--mgr-color-accent-base</code></button></th><td class="value"><span class="swatch" style="background:#0e4a67" aria-hidden="true"></span><code>#0e4a67</code></td><td class="value"><span class="swatch" style="background:#6fb8dd" aria-hidden="true"></span><code>#6fb8dd</code></td><td class="source"><code>color.accent.base</code></td></tr>
+<tr data-token="--mgr-color-accent-hover" data-search="--mgr-color-accent-hover color.accent.hover colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-accent-hover" title="Copy var(--mgr-color-accent-hover)"><code>--mgr-color-accent-hover</code></button></th><td class="value"><span class="swatch" style="background:#0b3c54" aria-hidden="true"></span><code>#0b3c54</code></td><td class="value"><span class="swatch" style="background:#8cc8e6" aria-hidden="true"></span><code>#8cc8e6</code></td><td class="source"><code>color.accent.hover</code></td></tr>
+<tr data-token="--mgr-color-accent-active" data-search="--mgr-color-accent-active color.accent.active colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-accent-active" title="Copy var(--mgr-color-accent-active)"><code>--mgr-color-accent-active</code></button></th><td class="value"><span class="swatch" style="background:#093449" aria-hidden="true"></span><code>#093449</code></td><td class="value"><span class="swatch" style="background:#a6d4ec" aria-hidden="true"></span><code>#a6d4ec</code></td><td class="source"><code>color.accent.active</code></td></tr>
+<tr data-token="--mgr-color-accent-subtle" data-search="--mgr-color-accent-subtle color.accent.subtle colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-accent-subtle" title="Copy var(--mgr-color-accent-subtle)"><code>--mgr-color-accent-subtle</code></button></th><td class="value"><span class="swatch" style="background:#e6eef2" aria-hidden="true"></span><code>#e6eef2</code></td><td class="value"><span class="swatch" style="background:#14262f" aria-hidden="true"></span><code>#14262f</code></td><td class="source"><code>color.accent.subtle</code></td></tr>
+<tr data-token="--mgr-color-accent-on-subtle" data-search="--mgr-color-accent-on-subtle color.accent.on-subtle colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-accent-on-subtle" title="Copy var(--mgr-color-accent-on-subtle)"><code>--mgr-color-accent-on-subtle</code></button></th><td class="value"><span class="swatch" style="background:#093449" aria-hidden="true"></span><code>#093449</code></td><td class="value"><span class="swatch" style="background:#bfe0f2" aria-hidden="true"></span><code>#bfe0f2</code></td><td class="source"><code>color.accent.on-subtle</code></td></tr>
+<tr data-token="--mgr-color-status-success-ink" data-search="--mgr-color-status-success-ink color.status.success.ink colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-success-ink" title="Copy var(--mgr-color-status-success-ink)"><code>--mgr-color-status-success-ink</code></button></th><td class="value"><span class="swatch" style="background:#15603d" aria-hidden="true"></span><code>#15603d</code></td><td class="value"><span class="swatch" style="background:#6fd3a0" aria-hidden="true"></span><code>#6fd3a0</code></td><td class="source"><code>color.status.success.ink</code></td></tr>
+<tr data-token="--mgr-color-status-success-surface" data-search="--mgr-color-status-success-surface color.status.success.surface colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-success-surface" title="Copy var(--mgr-color-status-success-surface)"><code>--mgr-color-status-success-surface</code></button></th><td class="value"><span class="swatch" style="background:#e9f4ee" aria-hidden="true"></span><code>#e9f4ee</code></td><td class="value"><span class="swatch" style="background:#0f2419" aria-hidden="true"></span><code>#0f2419</code></td><td class="source"><code>color.status.success.surface</code></td></tr>
+<tr data-token="--mgr-color-status-success-border" data-search="--mgr-color-status-success-border color.status.success.border colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-success-border" title="Copy var(--mgr-color-status-success-border)"><code>--mgr-color-status-success-border</code></button></th><td class="value"><span class="swatch" style="background:#a5c9b7" aria-hidden="true"></span><code>#a5c9b7</code></td><td class="value"><span class="swatch" style="background:#2c5642" aria-hidden="true"></span><code>#2c5642</code></td><td class="source"><code>color.status.success.border</code></td></tr>
+<tr data-token="--mgr-color-status-success-solid" data-search="--mgr-color-status-success-solid color.status.success.solid colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-success-solid" title="Copy var(--mgr-color-status-success-solid)"><code>--mgr-color-status-success-solid</code></button></th><td class="value"><span class="swatch" style="background:#15603d" aria-hidden="true"></span><code>#15603d</code></td><td class="value"><span class="swatch" style="background:#6fd3a0" aria-hidden="true"></span><code>#6fd3a0</code></td><td class="source"><code>color.status.success.solid</code></td></tr>
+<tr data-token="--mgr-color-status-warning-ink" data-search="--mgr-color-status-warning-ink color.status.warning.ink colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-warning-ink" title="Copy var(--mgr-color-status-warning-ink)"><code>--mgr-color-status-warning-ink</code></button></th><td class="value"><span class="swatch" style="background:#7a4a00" aria-hidden="true"></span><code>#7a4a00</code></td><td class="value"><span class="swatch" style="background:#e3b062" aria-hidden="true"></span><code>#e3b062</code></td><td class="source"><code>color.status.warning.ink</code></td></tr>
+<tr data-token="--mgr-color-status-warning-surface" data-search="--mgr-color-status-warning-surface color.status.warning.surface colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-warning-surface" title="Copy var(--mgr-color-status-warning-surface)"><code>--mgr-color-status-warning-surface</code></button></th><td class="value"><span class="swatch" style="background:#fdf3e2" aria-hidden="true"></span><code>#fdf3e2</code></td><td class="value"><span class="swatch" style="background:#241c0c" aria-hidden="true"></span><code>#241c0c</code></td><td class="source"><code>color.status.warning.surface</code></td></tr>
+<tr data-token="--mgr-color-status-warning-border" data-search="--mgr-color-status-warning-border color.status.warning.border colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-warning-border" title="Copy var(--mgr-color-status-warning-border)"><code>--mgr-color-status-warning-border</code></button></th><td class="value"><span class="swatch" style="background:#dcc39a" aria-hidden="true"></span><code>#dcc39a</code></td><td class="value"><span class="swatch" style="background:#5c4a22" aria-hidden="true"></span><code>#5c4a22</code></td><td class="source"><code>color.status.warning.border</code></td></tr>
+<tr data-token="--mgr-color-status-warning-solid" data-search="--mgr-color-status-warning-solid color.status.warning.solid colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-warning-solid" title="Copy var(--mgr-color-status-warning-solid)"><code>--mgr-color-status-warning-solid</code></button></th><td class="value"><span class="swatch" style="background:#7a4a00" aria-hidden="true"></span><code>#7a4a00</code></td><td class="value"><span class="swatch" style="background:#e3b062" aria-hidden="true"></span><code>#e3b062</code></td><td class="source"><code>color.status.warning.solid</code></td></tr>
+<tr data-token="--mgr-color-status-danger-ink" data-search="--mgr-color-status-danger-ink color.status.danger.ink colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-danger-ink" title="Copy var(--mgr-color-status-danger-ink)"><code>--mgr-color-status-danger-ink</code></button></th><td class="value"><span class="swatch" style="background:#9c2118" aria-hidden="true"></span><code>#9c2118</code></td><td class="value"><span class="swatch" style="background:#f0968c" aria-hidden="true"></span><code>#f0968c</code></td><td class="source"><code>color.status.danger.ink</code></td></tr>
+<tr data-token="--mgr-color-status-danger-surface" data-search="--mgr-color-status-danger-surface color.status.danger.surface colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-danger-surface" title="Copy var(--mgr-color-status-danger-surface)"><code>--mgr-color-status-danger-surface</code></button></th><td class="value"><span class="swatch" style="background:#fbeceb" aria-hidden="true"></span><code>#fbeceb</code></td><td class="value"><span class="swatch" style="background:#241413" aria-hidden="true"></span><code>#241413</code></td><td class="source"><code>color.status.danger.surface</code></td></tr>
+<tr data-token="--mgr-color-status-danger-border" data-search="--mgr-color-status-danger-border color.status.danger.border colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-danger-border" title="Copy var(--mgr-color-status-danger-border)"><code>--mgr-color-status-danger-border</code></button></th><td class="value"><span class="swatch" style="background:#dfb3ae" aria-hidden="true"></span><code>#dfb3ae</code></td><td class="value"><span class="swatch" style="background:#66302b" aria-hidden="true"></span><code>#66302b</code></td><td class="source"><code>color.status.danger.border</code></td></tr>
+<tr data-token="--mgr-color-status-danger-solid" data-search="--mgr-color-status-danger-solid color.status.danger.solid colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-danger-solid" title="Copy var(--mgr-color-status-danger-solid)"><code>--mgr-color-status-danger-solid</code></button></th><td class="value"><span class="swatch" style="background:#9c2118" aria-hidden="true"></span><code>#9c2118</code></td><td class="value"><span class="swatch" style="background:#f0968c" aria-hidden="true"></span><code>#f0968c</code></td><td class="source"><code>color.status.danger.solid</code></td></tr>
+<tr data-token="--mgr-color-status-danger-solid-hover" data-search="--mgr-color-status-danger-solid-hover color.status.danger.solid-hover colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-danger-solid-hover" title="Copy var(--mgr-color-status-danger-solid-hover)"><code>--mgr-color-status-danger-solid-hover</code></button></th><td class="value"><span class="swatch" style="background:#821b13" aria-hidden="true"></span><code>#821b13</code></td><td class="value"><span class="swatch" style="background:#f6b3ab" aria-hidden="true"></span><code>#f6b3ab</code></td><td class="source"><code>color.status.danger.solid-hover</code></td></tr>
+<tr data-token="--mgr-color-status-danger-solid-active" data-search="--mgr-color-status-danger-solid-active color.status.danger.solid-active colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-danger-solid-active" title="Copy var(--mgr-color-status-danger-solid-active)"><code>--mgr-color-status-danger-solid-active</code></button></th><td class="value"><span class="swatch" style="background:#6b150f" aria-hidden="true"></span><code>#6b150f</code></td><td class="value"><span class="swatch" style="background:#f9c9c3" aria-hidden="true"></span><code>#f9c9c3</code></td><td class="source"><code>color.status.danger.solid-active</code></td></tr>
+<tr data-token="--mgr-color-status-info-ink" data-search="--mgr-color-status-info-ink color.status.info.ink colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-info-ink" title="Copy var(--mgr-color-status-info-ink)"><code>--mgr-color-status-info-ink</code></button></th><td class="value"><span class="swatch" style="background:#0e4a67" aria-hidden="true"></span><code>#0e4a67</code></td><td class="value"><span class="swatch" style="background:#7cc4e4" aria-hidden="true"></span><code>#7cc4e4</code></td><td class="source"><code>color.status.info.ink</code></td></tr>
+<tr data-token="--mgr-color-status-info-surface" data-search="--mgr-color-status-info-surface color.status.info.surface colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-info-surface" title="Copy var(--mgr-color-status-info-surface)"><code>--mgr-color-status-info-surface</code></button></th><td class="value"><span class="swatch" style="background:#e6eef2" aria-hidden="true"></span><code>#e6eef2</code></td><td class="value"><span class="swatch" style="background:#10262e" aria-hidden="true"></span><code>#10262e</code></td><td class="source"><code>color.status.info.surface</code></td></tr>
+<tr data-token="--mgr-color-status-info-border" data-search="--mgr-color-status-info-border color.status.info.border colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-info-border" title="Copy var(--mgr-color-status-info-border)"><code>--mgr-color-status-info-border</code></button></th><td class="value"><span class="swatch" style="background:#a9c2cf" aria-hidden="true"></span><code>#a9c2cf</code></td><td class="value"><span class="swatch" style="background:#2b525f" aria-hidden="true"></span><code>#2b525f</code></td><td class="source"><code>color.status.info.border</code></td></tr>
+<tr data-token="--mgr-color-status-info-solid" data-search="--mgr-color-status-info-solid color.status.info.solid colour"><th scope="row"><button class="copy" type="button" data-var="--mgr-color-status-info-solid" title="Copy var(--mgr-color-status-info-solid)"><code>--mgr-color-status-info-solid</code></button></th><td class="value"><span class="swatch" style="background:#0e4a67" aria-hidden="true"></span><code>#0e4a67</code></td><td class="value"><span class="swatch" style="background:#7cc4e4" aria-hidden="true"></span><code>#7cc4e4</code></td><td class="source"><code>color.status.info.solid</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Elevation is themed too</h3>
+        <div class="table-wrap">
+          <table class="table--tokens">
+            <caption>Shadows: the same name, a value that works on each background</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+<tr data-token="--mgr-shadow-xs" data-search="--mgr-shadow-xs shadow.xs shadow"><th scope="row"><button class="copy" type="button" data-var="--mgr-shadow-xs" title="Copy var(--mgr-shadow-xs)"><code>--mgr-shadow-xs</code></button></th><td class="value"><code>0 1px 2px rgba(17, 22, 27, 0.06)</code></td><td class="value"><code>0 1px 2px rgba(0, 0, 0, 0.5)</code></td><td class="source"><code>shadow.xs</code></td></tr>
+<tr data-token="--mgr-shadow-sm" data-search="--mgr-shadow-sm shadow.sm shadow"><th scope="row"><button class="copy" type="button" data-var="--mgr-shadow-sm" title="Copy var(--mgr-shadow-sm)"><code>--mgr-shadow-sm</code></button></th><td class="value"><code>0 2px 6px rgba(17, 22, 27, 0.08)</code></td><td class="value"><code>0 2px 8px rgba(0, 0, 0, 0.55)</code></td><td class="source"><code>shadow.sm</code></td></tr>
+<tr data-token="--mgr-shadow-md" data-search="--mgr-shadow-md shadow.md shadow"><th scope="row"><button class="copy" type="button" data-var="--mgr-shadow-md" title="Copy var(--mgr-shadow-md)"><code>--mgr-shadow-md</code></button></th><td class="value"><code>0 10px 28px -10px rgba(17, 22, 27, 0.22)</code></td><td class="value"><code>0 12px 32px -12px rgba(0, 0, 0, 0.72)</code></td><td class="source"><code>shadow.md</code></td></tr>
+<tr data-token="--mgr-shadow-lg" data-search="--mgr-shadow-lg shadow.lg shadow"><th scope="row"><button class="copy" type="button" data-var="--mgr-shadow-lg" title="Copy var(--mgr-shadow-lg)"><code>--mgr-shadow-lg</code></button></th><td class="value"><code>0 28px 56px -20px rgba(17, 22, 27, 0.28)</code></td><td class="value"><code>0 32px 64px -24px rgba(0, 0, 0, 0.82)</code></td><td class="source"><code>shadow.lg</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="type">
+        <h2>Type</h2>
+        <p class="section__meta">System stacks, no webfont: the site ships no font file and neither does this package. Seven sizes, four line heights, three weights.</p>
+<div class="spec"><code class="spec__name">--mgr-font-size-xs · 0.75rem</code><p class="spec__sample" style="font-size:var(--mgr-font-size-xs)">Caption, footnote, badge label</p></div>
+<div class="spec"><code class="spec__name">--mgr-font-size-sm · 0.8125rem</code><p class="spec__sample" style="font-size:var(--mgr-font-size-sm)">Meta line, table cell</p></div>
+<div class="spec"><code class="spec__name">--mgr-font-size-md · 0.875rem</code><p class="spec__sample" style="font-size:var(--mgr-font-size-md)">Control label, dense paragraph</p></div>
+<div class="spec"><code class="spec__name">--mgr-font-size-lg · 1rem</code><p class="spec__sample" style="font-size:var(--mgr-font-size-lg)">Body copy</p></div>
+<div class="spec"><code class="spec__name">--mgr-font-size-xl · 1.1875rem</code><p class="spec__sample" style="font-size:var(--mgr-font-size-xl)">Lead paragraph, card title</p></div>
+<div class="spec"><code class="spec__name">--mgr-font-size-2xl · 1.5rem</code><p class="spec__sample" style="font-size:var(--mgr-font-size-2xl)">Section headline</p></div>
+<div class="spec"><code class="spec__name">--mgr-font-size-3xl · 1.875rem</code><p class="spec__sample" style="font-size:var(--mgr-font-size-3xl)">Page headline</p></div>
+      </section>
+
+      <section id="space">
+        <h2>Space and elevation</h2>
+        <p class="section__meta">A 4 px-derived scale named after its value, so <code>--mgr-space-16</code> is 16 px and nobody has to count steps.</p>
+        <ul class="scale">
+<li><code>--mgr-space-0</code><span class="space-bar" style="width:var(--mgr-space-0)" aria-hidden="true"></span><span class="role">0px</span></li>
+<li><code>--mgr-space-1</code><span class="space-bar" style="width:var(--mgr-space-1)" aria-hidden="true"></span><span class="role">1px</span></li>
+<li><code>--mgr-space-2</code><span class="space-bar" style="width:var(--mgr-space-2)" aria-hidden="true"></span><span class="role">2px</span></li>
+<li><code>--mgr-space-4</code><span class="space-bar" style="width:var(--mgr-space-4)" aria-hidden="true"></span><span class="role">4px</span></li>
+<li><code>--mgr-space-6</code><span class="space-bar" style="width:var(--mgr-space-6)" aria-hidden="true"></span><span class="role">6px</span></li>
+<li><code>--mgr-space-8</code><span class="space-bar" style="width:var(--mgr-space-8)" aria-hidden="true"></span><span class="role">8px</span></li>
+<li><code>--mgr-space-12</code><span class="space-bar" style="width:var(--mgr-space-12)" aria-hidden="true"></span><span class="role">12px</span></li>
+<li><code>--mgr-space-16</code><span class="space-bar" style="width:var(--mgr-space-16)" aria-hidden="true"></span><span class="role">16px</span></li>
+<li><code>--mgr-space-20</code><span class="space-bar" style="width:var(--mgr-space-20)" aria-hidden="true"></span><span class="role">20px</span></li>
+<li><code>--mgr-space-24</code><span class="space-bar" style="width:var(--mgr-space-24)" aria-hidden="true"></span><span class="role">24px</span></li>
+<li><code>--mgr-space-32</code><span class="space-bar" style="width:var(--mgr-space-32)" aria-hidden="true"></span><span class="role">32px</span></li>
+<li><code>--mgr-space-40</code><span class="space-bar" style="width:var(--mgr-space-40)" aria-hidden="true"></span><span class="role">40px</span></li>
+<li><code>--mgr-space-48</code><span class="space-bar" style="width:var(--mgr-space-48)" aria-hidden="true"></span><span class="role">48px</span></li>
+<li><code>--mgr-space-64</code><span class="space-bar" style="width:var(--mgr-space-64)" aria-hidden="true"></span><span class="role">64px</span></li>
+        </ul>
+        <h3>Radius</h3>
+        <p>One radius carries the product; the others exist because a pill and a 10 px panel are different objects, not because a scale looked good.</p>
+        <div class="chips">
+<div class="chip"><span class="chip__box" style="border-radius:var(--mgr-radius-none)" aria-hidden="true"></span><code>--mgr-radius-none</code><span class="role">0</span></div>
+<div class="chip"><span class="chip__box" style="border-radius:var(--mgr-radius-sm)" aria-hidden="true"></span><code>--mgr-radius-sm</code><span class="role">3px</span></div>
+<div class="chip"><span class="chip__box" style="border-radius:var(--mgr-radius-md)" aria-hidden="true"></span><code>--mgr-radius-md</code><span class="role">6px</span></div>
+<div class="chip"><span class="chip__box" style="border-radius:var(--mgr-radius-lg)" aria-hidden="true"></span><code>--mgr-radius-lg</code><span class="role">10px</span></div>
+<div class="chip"><span class="chip__box" style="border-radius:var(--mgr-radius-pill)" aria-hidden="true"></span><code>--mgr-radius-pill</code><span class="role">999px</span></div>
+        </div>
+        <h3>Shadows</h3>
+        <p>Only for things that leave the page plane. A card on paper gets a hairline, not a shadow.</p>
+        <div class="elevation">
+<div class="raised" style="box-shadow:var(--mgr-shadow-xs)"><strong>--mgr-shadow-xs</strong><p>light 0 1px 2px rgba(17, 22, 27, 0.06)</p><p>dark 0 1px 2px rgba(0, 0, 0, 0.5)</p></div>
+<div class="raised" style="box-shadow:var(--mgr-shadow-sm)"><strong>--mgr-shadow-sm</strong><p>light 0 2px 6px rgba(17, 22, 27, 0.08)</p><p>dark 0 2px 8px rgba(0, 0, 0, 0.55)</p></div>
+<div class="raised" style="box-shadow:var(--mgr-shadow-md)"><strong>--mgr-shadow-md</strong><p>light 0 10px 28px -10px rgba(17, 22, 27, 0.22)</p><p>dark 0 12px 32px -12px rgba(0, 0, 0, 0.72)</p></div>
+<div class="raised" style="box-shadow:var(--mgr-shadow-lg)"><strong>--mgr-shadow-lg</strong><p>light 0 28px 56px -20px rgba(17, 22, 27, 0.28)</p><p>dark 0 32px 64px -24px rgba(0, 0, 0, 0.82)</p></div>
+        </div>
+      </section>
+
+      <section id="motion">
+        <h2>Motion</h2>
+        <p class="section__meta">A transition explains where an element came from; it never decorates. The durations and the easings are tokens, and the substitution for a reader who asked for less motion is generated, not delegated to each component.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Duration and easing, and what the generated stylesheet substitutes when the reader asks for less motion</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Value</th><th scope="col">With reduced motion</th></tr></thead>
+            <tbody>
+<tr><th scope="row"><code>--mgr-duration-instant</code></th><td class="value"><code>1ms</code></td><td class="value"><code>1 ms</code></td></tr>
+<tr><th scope="row"><code>--mgr-duration-fast</code></th><td class="value"><code>90ms</code></td><td class="value"><code>1 ms</code></td></tr>
+<tr><th scope="row"><code>--mgr-duration-base</code></th><td class="value"><code>140ms</code></td><td class="value"><code>1 ms</code></td></tr>
+<tr><th scope="row"><code>--mgr-duration-slow</code></th><td class="value"><code>220ms</code></td><td class="value"><code>1 ms</code></td></tr>
+<tr><th scope="row"><code>--mgr-duration-spin</code></th><td class="value"><code>760ms</code></td><td class="value"><code>1 ms</code></td></tr>
+<tr><th scope="row"><code>--mgr-easing-standard</code></th><td class="value"><code>cubic-bezier(0.2, 0, 0, 1)</code></td><td class="value"><code>unchanged</code></td></tr>
+<tr><th scope="row"><code>--mgr-easing-enter</code></th><td class="value"><code>cubic-bezier(0.2, 0, 0, 1)</code></td><td class="value"><code>unchanged</code></td></tr>
+<tr><th scope="row"><code>--mgr-easing-exit</code></th><td class="value"><code>cubic-bezier(0.4, 0, 1, 1)</code></td><td class="value"><code>unchanged</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Every duration becomes 1 ms — not 0, so <code>transitionend</code> still fires and a component listening to it does not hang. This is the block the generated stylesheet ships, once:</p>
+<pre><code>@media (prefers-reduced-motion: reduce) {
+  :root {
+    --mgr-duration-instant: 1ms;
+    --mgr-duration-fast: 1ms;
+    --mgr-duration-base: 1ms;
+    --mgr-duration-slow: 1ms;
+    --mgr-duration-spin: 1ms;
+  }
+}</code></pre>
+        <p>This reference page deliberately animates nothing of its own, including the theme switch: a themed colour in transition is a colour at an unmeasured ratio for the length of the transition, and a cross-fade would paint new ink onto old paper. Motion belongs to the component, where it is one decision the design system already made.</p>
+      </section>
+
+      <section id="breakpoints">
+        <h2>Breakpoints</h2>
+        <p class="section__meta">Mobile first. The tokens publish the values; the query is written with the same number.</p>
+        <ul class="scale">
+<li><code>--mgr-breakpoint-sm</code> <span class="role">480px</span></li>
+<li><code>--mgr-breakpoint-md</code> <span class="role">768px</span></li>
+<li><code>--mgr-breakpoint-lg</code> <span class="role">1024px</span></li>
+<li><code>--mgr-breakpoint-xl</code> <span class="role">1280px</span></li>
+<li><code>--mgr-breakpoint-2xl</code> <span class="role">1440px</span></li>
+        </ul>
+        <p id="breakpoint-readout" role="status" aria-live="polite">Measuring the viewport…</p>
+      </section>
+
+      <section id="tokens">
+        <h2>Every other token</h2>
+        <p class="section__meta">The 78 variables that do not change between themes. Colour and shadow are above, because they do.</p>
+        <div class="toolbar">
+          <div>
+            <label for="token-filter">Filter tokens</label>
+            <input id="token-filter" type="search" placeholder="space, radius, focus…" autocomplete="off" aria-describedby="token-status">
+          </div>
+          <p class="status" id="token-status" role="status" aria-live="polite">Showing all 78 tokens.</p>
+        </div>
+        <div class="table-wrap">
+          <table id="token-table">
+            <caption>Typography, space, radius, breakpoint, size and stacking order</caption>
+            <thead><tr><th scope="col">Variable</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+<tr data-token="--mgr-font-family-sans" data-search="--mgr-font-family-sans typography.family.sans typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-family-sans" title="Copy var(--mgr-font-family-sans)"><code>--mgr-font-family-sans</code></button></th><td class="value"><code>ui-sans-serif, system-ui, -apple-system, &quot;Segoe UI&quot;, Roboto, Helvetica, Arial, sans-serif</code></td><td class="source"><code>typography.family.sans</code></td></tr>
+<tr data-token="--mgr-font-family-mono" data-search="--mgr-font-family-mono typography.family.mono typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-family-mono" title="Copy var(--mgr-font-family-mono)"><code>--mgr-font-family-mono</code></button></th><td class="value"><code>ui-monospace, SFMono-Regular, Menlo, Consolas, &quot;Liberation Mono&quot;, monospace</code></td><td class="source"><code>typography.family.mono</code></td></tr>
+<tr data-token="--mgr-font-size-xs" data-search="--mgr-font-size-xs typography.size.xs typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-size-xs" title="Copy var(--mgr-font-size-xs)"><code>--mgr-font-size-xs</code></button></th><td class="value"><code>0.75rem</code></td><td class="source"><code>typography.size.xs</code></td></tr>
+<tr data-token="--mgr-font-size-sm" data-search="--mgr-font-size-sm typography.size.sm typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-size-sm" title="Copy var(--mgr-font-size-sm)"><code>--mgr-font-size-sm</code></button></th><td class="value"><code>0.8125rem</code></td><td class="source"><code>typography.size.sm</code></td></tr>
+<tr data-token="--mgr-font-size-md" data-search="--mgr-font-size-md typography.size.md typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-size-md" title="Copy var(--mgr-font-size-md)"><code>--mgr-font-size-md</code></button></th><td class="value"><code>0.875rem</code></td><td class="source"><code>typography.size.md</code></td></tr>
+<tr data-token="--mgr-font-size-lg" data-search="--mgr-font-size-lg typography.size.lg typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-size-lg" title="Copy var(--mgr-font-size-lg)"><code>--mgr-font-size-lg</code></button></th><td class="value"><code>1rem</code></td><td class="source"><code>typography.size.lg</code></td></tr>
+<tr data-token="--mgr-font-size-xl" data-search="--mgr-font-size-xl typography.size.xl typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-size-xl" title="Copy var(--mgr-font-size-xl)"><code>--mgr-font-size-xl</code></button></th><td class="value"><code>1.1875rem</code></td><td class="source"><code>typography.size.xl</code></td></tr>
+<tr data-token="--mgr-font-size-2xl" data-search="--mgr-font-size-2xl typography.size.2xl typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-size-2xl" title="Copy var(--mgr-font-size-2xl)"><code>--mgr-font-size-2xl</code></button></th><td class="value"><code>1.5rem</code></td><td class="source"><code>typography.size.2xl</code></td></tr>
+<tr data-token="--mgr-font-size-3xl" data-search="--mgr-font-size-3xl typography.size.3xl typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-size-3xl" title="Copy var(--mgr-font-size-3xl)"><code>--mgr-font-size-3xl</code></button></th><td class="value"><code>1.875rem</code></td><td class="source"><code>typography.size.3xl</code></td></tr>
+<tr data-token="--mgr-font-weight-regular" data-search="--mgr-font-weight-regular typography.weight.regular typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-weight-regular" title="Copy var(--mgr-font-weight-regular)"><code>--mgr-font-weight-regular</code></button></th><td class="value"><code>400</code></td><td class="source"><code>typography.weight.regular</code></td></tr>
+<tr data-token="--mgr-font-weight-medium" data-search="--mgr-font-weight-medium typography.weight.medium typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-weight-medium" title="Copy var(--mgr-font-weight-medium)"><code>--mgr-font-weight-medium</code></button></th><td class="value"><code>500</code></td><td class="source"><code>typography.weight.medium</code></td></tr>
+<tr data-token="--mgr-font-weight-semibold" data-search="--mgr-font-weight-semibold typography.weight.semibold typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-font-weight-semibold" title="Copy var(--mgr-font-weight-semibold)"><code>--mgr-font-weight-semibold</code></button></th><td class="value"><code>600</code></td><td class="source"><code>typography.weight.semibold</code></td></tr>
+<tr data-token="--mgr-line-height-tight" data-search="--mgr-line-height-tight typography.line.tight typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-line-height-tight" title="Copy var(--mgr-line-height-tight)"><code>--mgr-line-height-tight</code></button></th><td class="value"><code>1.25</code></td><td class="source"><code>typography.line.tight</code></td></tr>
+<tr data-token="--mgr-line-height-snug" data-search="--mgr-line-height-snug typography.line.snug typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-line-height-snug" title="Copy var(--mgr-line-height-snug)"><code>--mgr-line-height-snug</code></button></th><td class="value"><code>1.4</code></td><td class="source"><code>typography.line.snug</code></td></tr>
+<tr data-token="--mgr-line-height-normal" data-search="--mgr-line-height-normal typography.line.normal typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-line-height-normal" title="Copy var(--mgr-line-height-normal)"><code>--mgr-line-height-normal</code></button></th><td class="value"><code>1.5</code></td><td class="source"><code>typography.line.normal</code></td></tr>
+<tr data-token="--mgr-line-height-relaxed" data-search="--mgr-line-height-relaxed typography.line.relaxed typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-line-height-relaxed" title="Copy var(--mgr-line-height-relaxed)"><code>--mgr-line-height-relaxed</code></button></th><td class="value"><code>1.65</code></td><td class="source"><code>typography.line.relaxed</code></td></tr>
+<tr data-token="--mgr-tracking-tight" data-search="--mgr-tracking-tight typography.tracking.tight typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-tracking-tight" title="Copy var(--mgr-tracking-tight)"><code>--mgr-tracking-tight</code></button></th><td class="value"><code>-0.011em</code></td><td class="source"><code>typography.tracking.tight</code></td></tr>
+<tr data-token="--mgr-tracking-normal" data-search="--mgr-tracking-normal typography.tracking.normal typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-tracking-normal" title="Copy var(--mgr-tracking-normal)"><code>--mgr-tracking-normal</code></button></th><td class="value"><code>0</code></td><td class="source"><code>typography.tracking.normal</code></td></tr>
+<tr data-token="--mgr-tracking-wide" data-search="--mgr-tracking-wide typography.tracking.wide typography"><th scope="row"><button class="copy" type="button" data-var="--mgr-tracking-wide" title="Copy var(--mgr-tracking-wide)"><code>--mgr-tracking-wide</code></button></th><td class="value"><code>0.02em</code></td><td class="source"><code>typography.tracking.wide</code></td></tr>
+<tr data-token="--mgr-duration-instant" data-search="--mgr-duration-instant motion.duration.instant motion"><th scope="row"><button class="copy" type="button" data-var="--mgr-duration-instant" title="Copy var(--mgr-duration-instant)"><code>--mgr-duration-instant</code></button></th><td class="value"><code>1ms</code></td><td class="source"><code>motion.duration.instant</code></td></tr>
+<tr data-token="--mgr-duration-fast" data-search="--mgr-duration-fast motion.duration.fast motion"><th scope="row"><button class="copy" type="button" data-var="--mgr-duration-fast" title="Copy var(--mgr-duration-fast)"><code>--mgr-duration-fast</code></button></th><td class="value"><code>90ms</code></td><td class="source"><code>motion.duration.fast</code></td></tr>
+<tr data-token="--mgr-duration-base" data-search="--mgr-duration-base motion.duration.base motion"><th scope="row"><button class="copy" type="button" data-var="--mgr-duration-base" title="Copy var(--mgr-duration-base)"><code>--mgr-duration-base</code></button></th><td class="value"><code>140ms</code></td><td class="source"><code>motion.duration.base</code></td></tr>
+<tr data-token="--mgr-duration-slow" data-search="--mgr-duration-slow motion.duration.slow motion"><th scope="row"><button class="copy" type="button" data-var="--mgr-duration-slow" title="Copy var(--mgr-duration-slow)"><code>--mgr-duration-slow</code></button></th><td class="value"><code>220ms</code></td><td class="source"><code>motion.duration.slow</code></td></tr>
+<tr data-token="--mgr-duration-spin" data-search="--mgr-duration-spin motion.duration.spin motion"><th scope="row"><button class="copy" type="button" data-var="--mgr-duration-spin" title="Copy var(--mgr-duration-spin)"><code>--mgr-duration-spin</code></button></th><td class="value"><code>760ms</code></td><td class="source"><code>motion.duration.spin</code></td></tr>
+<tr data-token="--mgr-easing-standard" data-search="--mgr-easing-standard motion.easing.standard motion"><th scope="row"><button class="copy" type="button" data-var="--mgr-easing-standard" title="Copy var(--mgr-easing-standard)"><code>--mgr-easing-standard</code></button></th><td class="value"><code>cubic-bezier(0.2, 0, 0, 1)</code></td><td class="source"><code>motion.easing.standard</code></td></tr>
+<tr data-token="--mgr-easing-enter" data-search="--mgr-easing-enter motion.easing.enter motion"><th scope="row"><button class="copy" type="button" data-var="--mgr-easing-enter" title="Copy var(--mgr-easing-enter)"><code>--mgr-easing-enter</code></button></th><td class="value"><code>cubic-bezier(0.2, 0, 0, 1)</code></td><td class="source"><code>motion.easing.enter</code></td></tr>
+<tr data-token="--mgr-easing-exit" data-search="--mgr-easing-exit motion.easing.exit motion"><th scope="row"><button class="copy" type="button" data-var="--mgr-easing-exit" title="Copy var(--mgr-easing-exit)"><code>--mgr-easing-exit</code></button></th><td class="value"><code>cubic-bezier(0.4, 0, 1, 1)</code></td><td class="source"><code>motion.easing.exit</code></td></tr>
+<tr data-token="--mgr-space-0" data-search="--mgr-space-0 space.0 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-0" title="Copy var(--mgr-space-0)"><code>--mgr-space-0</code></button></th><td class="value"><code>0px</code></td><td class="source"><code>space.0</code></td></tr>
+<tr data-token="--mgr-space-1" data-search="--mgr-space-1 space.1 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-1" title="Copy var(--mgr-space-1)"><code>--mgr-space-1</code></button></th><td class="value"><code>1px</code></td><td class="source"><code>space.1</code></td></tr>
+<tr data-token="--mgr-space-2" data-search="--mgr-space-2 space.2 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-2" title="Copy var(--mgr-space-2)"><code>--mgr-space-2</code></button></th><td class="value"><code>2px</code></td><td class="source"><code>space.2</code></td></tr>
+<tr data-token="--mgr-space-4" data-search="--mgr-space-4 space.4 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-4" title="Copy var(--mgr-space-4)"><code>--mgr-space-4</code></button></th><td class="value"><code>4px</code></td><td class="source"><code>space.4</code></td></tr>
+<tr data-token="--mgr-space-6" data-search="--mgr-space-6 space.6 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-6" title="Copy var(--mgr-space-6)"><code>--mgr-space-6</code></button></th><td class="value"><code>6px</code></td><td class="source"><code>space.6</code></td></tr>
+<tr data-token="--mgr-space-8" data-search="--mgr-space-8 space.8 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-8" title="Copy var(--mgr-space-8)"><code>--mgr-space-8</code></button></th><td class="value"><code>8px</code></td><td class="source"><code>space.8</code></td></tr>
+<tr data-token="--mgr-space-12" data-search="--mgr-space-12 space.12 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-12" title="Copy var(--mgr-space-12)"><code>--mgr-space-12</code></button></th><td class="value"><code>12px</code></td><td class="source"><code>space.12</code></td></tr>
+<tr data-token="--mgr-space-16" data-search="--mgr-space-16 space.16 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-16" title="Copy var(--mgr-space-16)"><code>--mgr-space-16</code></button></th><td class="value"><code>16px</code></td><td class="source"><code>space.16</code></td></tr>
+<tr data-token="--mgr-space-20" data-search="--mgr-space-20 space.20 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-20" title="Copy var(--mgr-space-20)"><code>--mgr-space-20</code></button></th><td class="value"><code>20px</code></td><td class="source"><code>space.20</code></td></tr>
+<tr data-token="--mgr-space-24" data-search="--mgr-space-24 space.24 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-24" title="Copy var(--mgr-space-24)"><code>--mgr-space-24</code></button></th><td class="value"><code>24px</code></td><td class="source"><code>space.24</code></td></tr>
+<tr data-token="--mgr-space-32" data-search="--mgr-space-32 space.32 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-32" title="Copy var(--mgr-space-32)"><code>--mgr-space-32</code></button></th><td class="value"><code>32px</code></td><td class="source"><code>space.32</code></td></tr>
+<tr data-token="--mgr-space-40" data-search="--mgr-space-40 space.40 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-40" title="Copy var(--mgr-space-40)"><code>--mgr-space-40</code></button></th><td class="value"><code>40px</code></td><td class="source"><code>space.40</code></td></tr>
+<tr data-token="--mgr-space-48" data-search="--mgr-space-48 space.48 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-48" title="Copy var(--mgr-space-48)"><code>--mgr-space-48</code></button></th><td class="value"><code>48px</code></td><td class="source"><code>space.48</code></td></tr>
+<tr data-token="--mgr-space-64" data-search="--mgr-space-64 space.64 space"><th scope="row"><button class="copy" type="button" data-var="--mgr-space-64" title="Copy var(--mgr-space-64)"><code>--mgr-space-64</code></button></th><td class="value"><code>64px</code></td><td class="source"><code>space.64</code></td></tr>
+<tr data-token="--mgr-radius-none" data-search="--mgr-radius-none radius.none radius"><th scope="row"><button class="copy" type="button" data-var="--mgr-radius-none" title="Copy var(--mgr-radius-none)"><code>--mgr-radius-none</code></button></th><td class="value"><code>0</code></td><td class="source"><code>radius.none</code></td></tr>
+<tr data-token="--mgr-radius-sm" data-search="--mgr-radius-sm radius.sm radius"><th scope="row"><button class="copy" type="button" data-var="--mgr-radius-sm" title="Copy var(--mgr-radius-sm)"><code>--mgr-radius-sm</code></button></th><td class="value"><code>3px</code></td><td class="source"><code>radius.sm</code></td></tr>
+<tr data-token="--mgr-radius-md" data-search="--mgr-radius-md radius.md radius"><th scope="row"><button class="copy" type="button" data-var="--mgr-radius-md" title="Copy var(--mgr-radius-md)"><code>--mgr-radius-md</code></button></th><td class="value"><code>6px</code></td><td class="source"><code>radius.md</code></td></tr>
+<tr data-token="--mgr-radius-lg" data-search="--mgr-radius-lg radius.lg radius"><th scope="row"><button class="copy" type="button" data-var="--mgr-radius-lg" title="Copy var(--mgr-radius-lg)"><code>--mgr-radius-lg</code></button></th><td class="value"><code>10px</code></td><td class="source"><code>radius.lg</code></td></tr>
+<tr data-token="--mgr-radius-pill" data-search="--mgr-radius-pill radius.pill radius"><th scope="row"><button class="copy" type="button" data-var="--mgr-radius-pill" title="Copy var(--mgr-radius-pill)"><code>--mgr-radius-pill</code></button></th><td class="value"><code>999px</code></td><td class="source"><code>radius.pill</code></td></tr>
+<tr data-token="--mgr-breakpoint-sm" data-search="--mgr-breakpoint-sm breakpoint.sm breakpoint"><th scope="row"><button class="copy" type="button" data-var="--mgr-breakpoint-sm" title="Copy var(--mgr-breakpoint-sm)"><code>--mgr-breakpoint-sm</code></button></th><td class="value"><code>480px</code></td><td class="source"><code>breakpoint.sm</code></td></tr>
+<tr data-token="--mgr-breakpoint-md" data-search="--mgr-breakpoint-md breakpoint.md breakpoint"><th scope="row"><button class="copy" type="button" data-var="--mgr-breakpoint-md" title="Copy var(--mgr-breakpoint-md)"><code>--mgr-breakpoint-md</code></button></th><td class="value"><code>768px</code></td><td class="source"><code>breakpoint.md</code></td></tr>
+<tr data-token="--mgr-breakpoint-lg" data-search="--mgr-breakpoint-lg breakpoint.lg breakpoint"><th scope="row"><button class="copy" type="button" data-var="--mgr-breakpoint-lg" title="Copy var(--mgr-breakpoint-lg)"><code>--mgr-breakpoint-lg</code></button></th><td class="value"><code>1024px</code></td><td class="source"><code>breakpoint.lg</code></td></tr>
+<tr data-token="--mgr-breakpoint-xl" data-search="--mgr-breakpoint-xl breakpoint.xl breakpoint"><th scope="row"><button class="copy" type="button" data-var="--mgr-breakpoint-xl" title="Copy var(--mgr-breakpoint-xl)"><code>--mgr-breakpoint-xl</code></button></th><td class="value"><code>1280px</code></td><td class="source"><code>breakpoint.xl</code></td></tr>
+<tr data-token="--mgr-breakpoint-2xl" data-search="--mgr-breakpoint-2xl breakpoint.2xl breakpoint"><th scope="row"><button class="copy" type="button" data-var="--mgr-breakpoint-2xl" title="Copy var(--mgr-breakpoint-2xl)"><code>--mgr-breakpoint-2xl</code></button></th><td class="value"><code>1440px</code></td><td class="source"><code>breakpoint.2xl</code></td></tr>
+<tr data-token="--mgr-size-control-sm" data-search="--mgr-size-control-sm size.control.sm size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-control-sm" title="Copy var(--mgr-size-control-sm)"><code>--mgr-size-control-sm</code></button></th><td class="value"><code>26px</code></td><td class="source"><code>size.control.sm</code></td></tr>
+<tr data-token="--mgr-size-control-md" data-search="--mgr-size-control-md size.control.md size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-control-md" title="Copy var(--mgr-size-control-md)"><code>--mgr-size-control-md</code></button></th><td class="value"><code>32px</code></td><td class="source"><code>size.control.md</code></td></tr>
+<tr data-token="--mgr-size-control-lg" data-search="--mgr-size-control-lg size.control.lg size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-control-lg" title="Copy var(--mgr-size-control-lg)"><code>--mgr-size-control-lg</code></button></th><td class="value"><code>40px</code></td><td class="source"><code>size.control.lg</code></td></tr>
+<tr data-token="--mgr-size-icon-sm" data-search="--mgr-size-icon-sm size.icon.sm size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-icon-sm" title="Copy var(--mgr-size-icon-sm)"><code>--mgr-size-icon-sm</code></button></th><td class="value"><code>14px</code></td><td class="source"><code>size.icon.sm</code></td></tr>
+<tr data-token="--mgr-size-icon-md" data-search="--mgr-size-icon-md size.icon.md size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-icon-md" title="Copy var(--mgr-size-icon-md)"><code>--mgr-size-icon-md</code></button></th><td class="value"><code>16px</code></td><td class="source"><code>size.icon.md</code></td></tr>
+<tr data-token="--mgr-size-icon-lg" data-search="--mgr-size-icon-lg size.icon.lg size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-icon-lg" title="Copy var(--mgr-size-icon-lg)"><code>--mgr-size-icon-lg</code></button></th><td class="value"><code>20px</code></td><td class="source"><code>size.icon.lg</code></td></tr>
+<tr data-token="--mgr-size-border" data-search="--mgr-size-border size.border size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-border" title="Copy var(--mgr-size-border)"><code>--mgr-size-border</code></button></th><td class="value"><code>1px</code></td><td class="source"><code>size.border</code></td></tr>
+<tr data-token="--mgr-size-focus-ring" data-search="--mgr-size-focus-ring size.focus-ring size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-focus-ring" title="Copy var(--mgr-size-focus-ring)"><code>--mgr-size-focus-ring</code></button></th><td class="value"><code>2px</code></td><td class="source"><code>size.focus-ring</code></td></tr>
+<tr data-token="--mgr-size-focus-offset" data-search="--mgr-size-focus-offset size.focus-offset size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-focus-offset" title="Copy var(--mgr-size-focus-offset)"><code>--mgr-size-focus-offset</code></button></th><td class="value"><code>2px</code></td><td class="source"><code>size.focus-offset</code></td></tr>
+<tr data-token="--mgr-size-row" data-search="--mgr-size-row size.row size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-row" title="Copy var(--mgr-size-row)"><code>--mgr-size-row</code></button></th><td class="value"><code>42px</code></td><td class="source"><code>size.row</code></td></tr>
+<tr data-token="--mgr-size-row-compact" data-search="--mgr-size-row-compact size.row-compact size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-row-compact" title="Copy var(--mgr-size-row-compact)"><code>--mgr-size-row-compact</code></button></th><td class="value"><code>34px</code></td><td class="source"><code>size.row-compact</code></td></tr>
+<tr data-token="--mgr-size-badge" data-search="--mgr-size-badge size.badge size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-badge" title="Copy var(--mgr-size-badge)"><code>--mgr-size-badge</code></button></th><td class="value"><code>20px</code></td><td class="source"><code>size.badge</code></td></tr>
+<tr data-token="--mgr-size-sidebar" data-search="--mgr-size-sidebar size.sidebar size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-sidebar" title="Copy var(--mgr-size-sidebar)"><code>--mgr-size-sidebar</code></button></th><td class="value"><code>264px</code></td><td class="source"><code>size.sidebar</code></td></tr>
+<tr data-token="--mgr-size-drawer" data-search="--mgr-size-drawer size.drawer size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-drawer" title="Copy var(--mgr-size-drawer)"><code>--mgr-size-drawer</code></button></th><td class="value"><code>420px</code></td><td class="source"><code>size.drawer</code></td></tr>
+<tr data-token="--mgr-size-drawer-sm" data-search="--mgr-size-drawer-sm size.drawer-sm size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-drawer-sm" title="Copy var(--mgr-size-drawer-sm)"><code>--mgr-size-drawer-sm</code></button></th><td class="value"><code>320px</code></td><td class="source"><code>size.drawer-sm</code></td></tr>
+<tr data-token="--mgr-size-drawer-lg" data-search="--mgr-size-drawer-lg size.drawer-lg size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-drawer-lg" title="Copy var(--mgr-size-drawer-lg)"><code>--mgr-size-drawer-lg</code></button></th><td class="value"><code>560px</code></td><td class="source"><code>size.drawer-lg</code></td></tr>
+<tr data-token="--mgr-size-modal-sm" data-search="--mgr-size-modal-sm size.modal-sm size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-modal-sm" title="Copy var(--mgr-size-modal-sm)"><code>--mgr-size-modal-sm</code></button></th><td class="value"><code>400px</code></td><td class="source"><code>size.modal-sm</code></td></tr>
+<tr data-token="--mgr-size-modal-md" data-search="--mgr-size-modal-md size.modal-md size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-modal-md" title="Copy var(--mgr-size-modal-md)"><code>--mgr-size-modal-md</code></button></th><td class="value"><code>560px</code></td><td class="source"><code>size.modal-md</code></td></tr>
+<tr data-token="--mgr-size-modal-lg" data-search="--mgr-size-modal-lg size.modal-lg size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-modal-lg" title="Copy var(--mgr-size-modal-lg)"><code>--mgr-size-modal-lg</code></button></th><td class="value"><code>760px</code></td><td class="source"><code>size.modal-lg</code></td></tr>
+<tr data-token="--mgr-size-measure" data-search="--mgr-size-measure size.measure size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-measure" title="Copy var(--mgr-size-measure)"><code>--mgr-size-measure</code></button></th><td class="value"><code>68ch</code></td><td class="source"><code>size.measure</code></td></tr>
+<tr data-token="--mgr-size-container" data-search="--mgr-size-container size.container size"><th scope="row"><button class="copy" type="button" data-var="--mgr-size-container" title="Copy var(--mgr-size-container)"><code>--mgr-size-container</code></button></th><td class="value"><code>1440px</code></td><td class="source"><code>size.container</code></td></tr>
+<tr data-token="--mgr-z-base" data-search="--mgr-z-base z.base layer"><th scope="row"><button class="copy" type="button" data-var="--mgr-z-base" title="Copy var(--mgr-z-base)"><code>--mgr-z-base</code></button></th><td class="value"><code>0</code></td><td class="source"><code>z.base</code></td></tr>
+<tr data-token="--mgr-z-sticky" data-search="--mgr-z-sticky z.sticky layer"><th scope="row"><button class="copy" type="button" data-var="--mgr-z-sticky" title="Copy var(--mgr-z-sticky)"><code>--mgr-z-sticky</code></button></th><td class="value"><code>10</code></td><td class="source"><code>z.sticky</code></td></tr>
+<tr data-token="--mgr-z-dropdown" data-search="--mgr-z-dropdown z.dropdown layer"><th scope="row"><button class="copy" type="button" data-var="--mgr-z-dropdown" title="Copy var(--mgr-z-dropdown)"><code>--mgr-z-dropdown</code></button></th><td class="value"><code>100</code></td><td class="source"><code>z.dropdown</code></td></tr>
+<tr data-token="--mgr-z-overlay" data-search="--mgr-z-overlay z.overlay layer"><th scope="row"><button class="copy" type="button" data-var="--mgr-z-overlay" title="Copy var(--mgr-z-overlay)"><code>--mgr-z-overlay</code></button></th><td class="value"><code>1000</code></td><td class="source"><code>z.overlay</code></td></tr>
+<tr data-token="--mgr-z-modal" data-search="--mgr-z-modal z.modal layer"><th scope="row"><button class="copy" type="button" data-var="--mgr-z-modal" title="Copy var(--mgr-z-modal)"><code>--mgr-z-modal</code></button></th><td class="value"><code>1010</code></td><td class="source"><code>z.modal</code></td></tr>
+<tr data-token="--mgr-z-toast" data-search="--mgr-z-toast z.toast layer"><th scope="row"><button class="copy" type="button" data-var="--mgr-z-toast" title="Copy var(--mgr-z-toast)"><code>--mgr-z-toast</code></button></th><td class="value"><code>1100</code></td><td class="source"><code>z.toast</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="empty" id="token-empty" role="status" hidden>
+          <p><strong>No token matches that filter</strong></p>
+          <p>Try <em>space</em>, <em>radius</em>, <em>focus</em> or <em>control</em>.</p>
+        </div>
+      </section>
+
+      <section id="contrast">
+        <h2>Contrast, measured</h2>
+        <p class="section__meta">29 pairs × 2 themes = 58 measurements · WCAG 2.2 AA: 4.5:1 for text, 3:1 for the boundary of a control and for a focus indicator. All 58 pass — a pair below its minimum stops <code>npm run build</code> before anything is written, so a failing pairing cannot reach this page. Tightest margin today: border.strong on surface.base in light, 3.32:1 against a 3:1 minimum.</p>
+        <p class="section__meta">Role names map to variables in kebab case: <code>text.primary</code> is <code>--mgr-color-text-primary</code>. Ratios are shown as numbers, not as red and green, so the reading does not depend on a hue.</p>
+        <div class="table-wrap">
+          <table id="contrast-table">
+            <caption>Every foreground/background pair the product needs, measured in both themes</caption>
+            <thead>
+<tr><th scope="col">Pair</th><th scope="col" class="num">Minimum</th><th scope="col" class="num">Light</th><th scope="col" class="num">Dark</th></tr>
+            </thead>
+            <tbody>
+<tr><th scope="row"><code>text.primary</code> on <code>surface.base</code><span class="pair-role">body copy and table cells</span></th><td class="num">4.5:1</td><td class="num">17.58:1</td><td class="num">16.59:1</td></tr>
+<tr><th scope="row"><code>text.primary</code> on <code>surface.sunken</code><span class="pair-role">table header, page gutter</span></th><td class="num">4.5:1</td><td class="num">16.12:1</td><td class="num">17.29:1</td></tr>
+<tr><th scope="row"><code>text.primary</code> on <code>surface.raised</code><span class="pair-role">card and modal body</span></th><td class="num">4.5:1</td><td class="num">18.19:1</td><td class="num">14.97:1</td></tr>
+<tr><th scope="row"><code>text.primary</code> on <code>surface.selected</code><span class="pair-role">selected table row</span></th><td class="num">4.5:1</td><td class="num">15.49:1</td><td class="num">13.70:1</td></tr>
+<tr><th scope="row"><code>text.primary</code> on <code>surface.hover</code><span class="pair-role">hovered row</span></th><td class="num">4.5:1</td><td class="num">15.56:1</td><td class="num">13.98:1</td></tr>
+<tr><th scope="row"><code>text.secondary</code> on <code>surface.base</code><span class="pair-role">labels, hints</span></th><td class="num">4.5:1</td><td class="num">7.31:1</td><td class="num">10.42:1</td></tr>
+<tr><th scope="row"><code>text.secondary</code> on <code>surface.sunken</code></th><td class="num">4.5:1</td><td class="num">6.70:1</td><td class="num">10.87:1</td></tr>
+<tr><th scope="row"><code>text.secondary</code> on <code>surface.raised</code></th><td class="num">4.5:1</td><td class="num">7.57:1</td><td class="num">9.41:1</td></tr>
+<tr><th scope="row"><code>text.tertiary</code> on <code>surface.base</code><span class="pair-role">placeholder and meta: placeholders are text, so AA applies</span></th><td class="num">4.5:1</td><td class="num">5.50:1</td><td class="num">6.82:1</td></tr>
+<tr><th scope="row"><code>text.tertiary</code> on <code>surface.sunken</code></th><td class="num">4.5:1</td><td class="num">5.05:1</td><td class="num">7.12:1</td></tr>
+<tr><th scope="row"><code>accent.base</code> on <code>surface.base</code><span class="pair-role">links and text in accent</span></th><td class="num">4.5:1</td><td class="num">9.25:1</td><td class="num">8.57:1</td></tr>
+<tr><th scope="row"><code>accent.base</code> on <code>surface.sunken</code></th><td class="num">4.5:1</td><td class="num">8.48:1</td><td class="num">8.94:1</td></tr>
+<tr><th scope="row"><code>accent.base</code> on <code>surface.raised</code></th><td class="num">4.5:1</td><td class="num">9.57:1</td><td class="num">7.74:1</td></tr>
+<tr><th scope="row"><code>accent.on-subtle</code> on <code>accent.subtle</code><span class="pair-role">text on tinted accent surface</span></th><td class="num">4.5:1</td><td class="num">11.18:1</td><td class="num">11.25:1</td></tr>
+<tr><th scope="row"><code>text.on-accent</code> on <code>accent.base</code><span class="pair-role">primary button label</span></th><td class="num">4.5:1</td><td class="num">9.57:1</td><td class="num">8.58:1</td></tr>
+<tr><th scope="row"><code>text.on-accent</code> on <code>accent.hover</code></th><td class="num">4.5:1</td><td class="num">11.74:1</td><td class="num">10.32:1</td></tr>
+<tr><th scope="row"><code>text.on-accent</code> on <code>accent.active</code></th><td class="num">4.5:1</td><td class="num">13.13:1</td><td class="num">11.87:1</td></tr>
+<tr><th scope="row"><code>text.on-solid</code> on <code>status.danger.solid</code><span class="pair-role">destructive button label</span></th><td class="num">4.5:1</td><td class="num">7.94:1</td><td class="num">8.47:1</td></tr>
+<tr><th scope="row"><code>text.on-solid</code> on <code>status.danger.solid-hover</code></th><td class="num">4.5:1</td><td class="num">9.93:1</td><td class="num">10.71:1</td></tr>
+<tr><th scope="row"><code>text.on-solid</code> on <code>status.danger.solid-active</code></th><td class="num">4.5:1</td><td class="num">12.07:1</td><td class="num">12.70:1</td></tr>
+<tr><th scope="row"><code>status.success.ink</code> on <code>status.success.surface</code></th><td class="num">4.5:1</td><td class="num">6.72:1</td><td class="num">8.94:1</td></tr>
+<tr><th scope="row"><code>status.warning.ink</code> on <code>status.warning.surface</code></th><td class="num">4.5:1</td><td class="num">6.80:1</td><td class="num">8.55:1</td></tr>
+<tr><th scope="row"><code>status.danger.ink</code> on <code>status.danger.surface</code></th><td class="num">4.5:1</td><td class="num">6.92:1</td><td class="num">7.98:1</td></tr>
+<tr><th scope="row"><code>status.info.ink</code> on <code>status.info.surface</code></th><td class="num">4.5:1</td><td class="num">8.15:1</td><td class="num">8.12:1</td></tr>
+<tr><th scope="row"><code>border.control</code> on <code>surface.base</code><span class="pair-role">WCAG 1.4.11: the boundary of an input is what makes it visible</span></th><td class="num">3:1</td><td class="num">3.70:1</td><td class="num">4.46:1</td></tr>
+<tr><th scope="row"><code>border.control</code> on <code>surface.raised</code></th><td class="num">3:1</td><td class="num">3.83:1</td><td class="num">4.02:1</td></tr>
+<tr><th scope="row"><code>border.strong</code> on <code>surface.base</code><span class="pair-role">table rules carry the structure of the data</span></th><td class="num">3:1</td><td class="num">3.32:1</td><td class="num">4.46:1</td></tr>
+<tr><th scope="row"><code>accent.base</code> on <code>surface.base</code><span class="pair-role">focus ring, same value as the link colour</span></th><td class="num">3:1</td><td class="num">9.25:1</td><td class="num">8.57:1</td></tr>
+<tr><th scope="row"><code>status.danger.ink</code> on <code>surface.base</code><span class="pair-role">invalid field outline: the meaningful colour, not the soft tint. status.*.border is a decorative hairline inside a tinted surface and is deliberately not gated — it is never the only signal.</span></th><td class="num">3:1</td><td class="num">7.67:1</td><td class="num">8.46:1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="shell">
+    <p>@ixaya/manager-design-tokens 0.1.0 · MIT · <a href="https://github.com/Ixaya/manager-design-tokens">repository</a></p>
+    <p>Generated from <code>tokens/tokens.json</code> by <code>scripts/build.mjs</code>; every table on this page is built from that JSON on each build, and <code>npm run check</code> fails when a committed file falls behind it.</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const STORAGE = 'ixaya-manager-theme';
+  const choices = [...document.querySelectorAll('[data-theme-choice]')];
+  const system = matchMedia('(prefers-color-scheme: dark)');
+
+  const stored = () => {
+    try { return localStorage.getItem(STORAGE); } catch { return null; }
+  };
+  const save = (value) => {
+    try { value === 'system' ? localStorage.removeItem(STORAGE) : localStorage.setItem(STORAGE, value); } catch { /* private mode */ }
+  };
+  const active = () => stored() ?? 'system';
+  const paintChoices = () => {
+    for (const button of choices) button.setAttribute('aria-pressed', String(button.dataset.themeChoice === active()));
+  };
+  const apply = () => {
+    const choice = active();
+    if (choice === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', choice);
+    paintChoices();
+  };
+  apply();
+  for (const button of choices) {
+    button.addEventListener('click', () => { save(button.dataset.themeChoice); apply(); });
+  }
+  system.addEventListener('change', () => { if (active() === 'system') apply(); });
+
+  /* filter: a table that can be searched, and says so when nothing matches */
+  const status = document.getElementById('token-status');
+  const filter = document.getElementById('token-filter');
+  const rows = [...document.querySelectorAll('#token-table tbody tr')];
+  const empty = document.getElementById('token-empty');
+  const table = document.getElementById('token-table');
+  filter.addEventListener('input', () => {
+    const query = filter.value.trim().toLowerCase();
+    let shown = 0;
+    for (const row of rows) {
+      const match = !query || row.dataset.search.includes(query);
+      row.hidden = !match;
+      if (match) shown += 1;
+    }
+    empty.hidden = shown !== 0;
+    table.closest('.table-wrap').hidden = shown === 0;
+    status.textContent = query
+      ? shown + ' of ' + rows.length + ' tokens match “' + filter.value.trim() + '”.'
+      : 'Showing all ' + rows.length + ' tokens.';
+  });
+
+  /* copying a name is the most common thing a reader does here */
+  for (const button of document.querySelectorAll('.copy')) {
+    button.addEventListener('click', async () => {
+      const name = button.dataset.var;
+      const text = 'var(' + name + ')';
+      const legacy = () => {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        return ok;
+      };
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied ' + text;
+      } catch {
+        status.textContent = legacy()
+          ? 'Copied ' + text
+          : 'This browser blocks the clipboard. Select the name and copy it by hand: ' + text;
+      }
+    });
+  }
+
+  /* the breakpoint readout: proves the published values are the ones in use */
+  const readout = document.getElementById('breakpoint-readout');
+  const md = matchMedia('(width >= 768px)');
+  const lg = matchMedia('(width >= 1024px)');
+  const measure = () => {
+    const band = lg.matches ? 'lg and up (≥1024px)' : md.matches ? 'md and up (≥768px)' : 'below md (<768px)';
+    readout.textContent = window.innerWidth + 'px wide — ' + band + '; ' +
+      (md.matches ? 'two columns' : 'one column') + (lg.matches ? ', contents rail visible.' : ', contents above the text.');
+  };
+  measure();
+  addEventListener('resize', measure);
+})();
+</script>
+</body>
+</html>
