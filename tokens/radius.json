@@ -1,7 +1,0 @@
-{
-  "group": "radius",
-  "description": "One radius for the whole product: every control, card, panel and code block shares it, which is what makes the interface read as one system.",
-  "tokens": {
-    "default": { "value": "0.375rem", "role": "Every rounded corner in the product" }
-  }
-}

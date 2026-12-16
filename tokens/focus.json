@@ -1,8 +1,0 @@
-{
-  "group": "focus",
-  "description": "Keyboard focus. The ring is the accent colour with an offset so it never sits on top of the control it surrounds; the offset is what keeps it visible on an accent-filled button (see the contrast note in CONTRAST.md).",
-  "tokens": {
-    "ring": { "value": "2px solid var(--color-accent)", "role": "Every :focus-visible outline" },
-    "ring-offset": { "value": "2px", "role": "Gap between control and ring" }
-  }
-}

@@ -1,50 +1,29 @@
 {
   "name": "@ixaya/manager-design-tokens",
   "version": "0.1.0",
-  "description": "Design tokens of Ixaya Manager: the colour, type, space, radius, shadow, motion and breakpoint contract shared by the Vue and the React implementation.",
+  "description": "Ixaya Manager design tokens: one JSON source, CSS custom properties for light and dark, and a contrast gate that fails the build.",
   "license": "MIT",
+  "author": "Ixaya",
   "type": "module",
-  "main": "./dist/tokens.js",
-  "exports": {
-    ".": {
-      "types": "./dist/tokens.d.ts",
-      "import": "./dist/tokens.js"
-    },
-    "./tokens.css": "./dist/tokens.css",
-    "./tokens.json": "./dist/tokens.json",
-    "./package.json": "./package.json"
-  },
-  "files": [
-    "dist",
-    "tokens",
-    "README.md",
-    "LICENSE"
-  ],
-  "sideEffects": [
-    "*.css"
-  ],
-  "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs",
-    "test": "node scripts/check.mjs && node scripts/smoke.mjs",
-    "prepublishOnly": "node scripts/check.mjs"
-  },
-  "engines": {
-    "node": ">=20"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Ixaya/manager-design-tokens.git"
-  },
   "publishConfig": {
     "access": "public"
   },
-  "keywords": [
-    "design-tokens",
-    "css-variables",
-    "ixaya",
-    "manager",
-    "accessibility",
-    "wcag"
-  ]
+  "files": [
+    "dist",
+    "tokens"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./css": "./dist/index.css",
+    "./tokens.json": "./tokens/tokens.json"
+  },
+  "scripts": {
+    "build": "node scripts/check-contrast.mjs && node scripts/build.mjs",
+    "contrast": "node scripts/check-contrast.mjs"
+  }
 }
