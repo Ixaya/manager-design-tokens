@@ -4,6 +4,14 @@
   "description": "Ixaya Manager design tokens: one JSON source, CSS custom properties for light and dark, and a contrast gate that fails the build.",
   "license": "MIT",
   "author": "Ixaya",
+  "homepage": "https://manager-ui-vue.pages.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ixaya/manager-design-tokens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ixaya/manager-design-tokens/issues"
+  },
   "type": "module",
   "publishConfig": {
     "access": "public"
