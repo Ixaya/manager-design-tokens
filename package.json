@@ -36,7 +36,8 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "contrast": "node scripts/check-contrast.mjs",
-    "verify": "npm run build && npm run check"
+    "verify": "npm run build && npm run check",
+    "prepublishOnly": "npm run check"
   },
   "engines": {
     "node": ">=20"
