@@ -3,6 +3,15 @@
 All notable changes to this package. While the version is `0.x`, a rename or a removal is a **minor**
 bump and it is listed here with the token that moved, so the two implementations can follow.
 
+## Unreleased
+
+- **Catalog**: `catalog.{light,dark}.{content,identity,security,operations,platform}.{ink,field}`,
+  published as `--mgr-catalog-<slug>-ink` and `--mgr-catalog-<slug>-field`. Themed roles like the
+  rest — `:root`, `[data-theme]` on any subtree, and `prefers-color-scheme` when no attribute is set —
+  so a module chip asks for its category's colour and never for a hex. Ten new contrast pairs (each ink
+  on its own field, and on `surface.base` for the glyph drawn without a chip): 39 pairs, 78
+  measurements. Nothing existing moved.
+
 ## 0.1.0 — 2026-12-16
 
 First version. The values are the identity `manager.ixaya.org` already publishes; nothing was redrawn.
