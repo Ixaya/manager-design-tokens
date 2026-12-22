@@ -6,7 +6,7 @@ file. No framework appears here, neither Vue nor React, because both consume thi
 of them owns it.
 
 <!-- BEGIN GENERATED:counts -->
-**121 CSS custom properties · 29 pairs · 58 measurements · 2 modes · version 0.1.0**
+**131 CSS custom properties · 39 pairs · 78 measurements · 2 modes · version 0.1.0**
 <!-- END GENERATED:counts -->
 
 ## Install
@@ -34,6 +34,21 @@ import { tokens, cssVariables } from '@ixaya/manager-design-tokens';  // the sam
 A component asks for a role, never for a hue: `var(--mgr-color-text-secondary)`, not `#4c5560`. If a
 component needs a value that is not here, the value belongs in `tokens/tokens.json` first — the
 component packages refuse a colour, a shadow or a duration typed outside this file.
+
+## The catalog family
+
+`--mgr-catalog-<category>-ink` and `--mgr-catalog-<category>-field` paint a module category: the five
+of the house are `content`, `identity`, `security`, `operations` and `platform`. They are declared in
+`tokens.catalog` for both modes, like any other themed role — same `data-theme` contract, same
+`prefers-color-scheme` fallback — so a chip asks for its category's colour and gets the right one in
+light, in dark, and in a region themed by its host.
+
+The five inks share one lightness and change hue, and each field is its own ink at 30 % chroma. Every
+ink is measured against its field at 4.5:1 (it carries the chip's two initials) and against
+`surface.base` (the dense row draws the glyph with no field): 6.30–7.20:1 and 6.81–8.00:1 in light,
+8.63–9.14:1 and 9.62–10.45:1 in dark. A category the token does not know is not painted at all — the
+chip goes back to `surface.sunken` and `border.control`, because a colour borrowed from a neighbour
+lies about what the module is.
 
 ## Where the values come from
 
@@ -158,6 +173,21 @@ MIT. © 2026 Ixaya.
 | `--mgr-color-status-info-surface` | `#e6eef2` | `#10262e` | `color.status.info.surface` |
 | `--mgr-color-status-info-border` | `#a9c2cf` | `#2b525f` | `color.status.info.border` |
 | `--mgr-color-status-info-solid` | `#0e4a67` | `#7cc4e4` | `color.status.info.solid` |
+
+**Catalog** — 10 variables
+
+| Variable | Light | Dark | Source |
+| --- | --- | --- | --- |
+| `--mgr-catalog-content-ink` | `#006367` | `#5ed2d6` | `catalog.content.ink` |
+| `--mgr-catalog-content-field` | `#daf8f9` | `#092323` | `catalog.content.field` |
+| `--mgr-catalog-identity-ink` | `#364f8c` | `#9dbdff` | `catalog.identity.ink` |
+| `--mgr-catalog-identity-field` | `#e7f1ff` | `#171e2d` | `catalog.identity.field` |
+| `--mgr-catalog-security-ink` | `#773865` | `#eca3d3` | `catalog.security.ink` |
+| `--mgr-catalog-security-field` | `#ffe9f8` | `#281823` | `catalog.security.field` |
+| `--mgr-catalog-operations-ink` | `#565615` | `#c1c382` | `catalog.operations.ink` |
+| `--mgr-catalog-operations-field` | `#f2f3e0` | `#1f1f11` | `catalog.operations.field` |
+| `--mgr-catalog-platform-ink` | `#4f5357` | `#babec3` | `catalog.platform.ink` |
+| `--mgr-catalog-platform-field` | `#f0f1f3` | `#1a1f24` | `catalog.platform.field` |
 
 **Shadow** — 4 variables
 
@@ -303,6 +333,16 @@ MIT. © 2026 Ixaya.
 | `border.strong` on `surface.base` | 3:1 | 3.32:1 pass | 4.46:1 pass |
 | `accent.base` on `surface.base` | 3:1 | 9.25:1 pass | 8.57:1 pass |
 | `status.danger.ink` on `surface.base` | 3:1 | 7.67:1 pass | 8.46:1 pass |
+| `catalog.content.ink` on `catalog.content.field` | 4.5:1 | 6.30:1 pass | 9.14:1 pass |
+| `catalog.identity.ink` on `catalog.identity.field` | 4.5:1 | 6.94:1 pass | 8.85:1 pass |
+| `catalog.security.ink` on `catalog.security.field` | 4.5:1 | 7.20:1 pass | 8.63:1 pass |
+| `catalog.operations.ink` on `catalog.operations.field` | 4.5:1 | 6.82:1 pass | 9.03:1 pass |
+| `catalog.platform.ink` on `catalog.platform.field` | 4.5:1 | 6.86:1 pass | 8.88:1 pass |
+| `catalog.content.ink` on `surface.base` | 4.5:1 | 6.81:1 pass | 10.45:1 pass |
+| `catalog.identity.ink` on `surface.base` | 4.5:1 | 7.65:1 pass | 9.99:1 pass |
+| `catalog.security.ink` on `surface.base` | 4.5:1 | 8.00:1 pass | 9.62:1 pass |
+| `catalog.operations.ink` on `surface.base` | 4.5:1 | 7.41:1 pass | 10.20:1 pass |
+| `catalog.platform.ink` on `surface.base` | 4.5:1 | 7.50:1 pass | 10.07:1 pass |
 
 - **text.primary / surface.base** — body copy and table cells
 - **text.primary / surface.sunken** — table header, page gutter
@@ -319,5 +359,7 @@ MIT. © 2026 Ixaya.
 - **border.strong / surface.base** — table rules carry the structure of the data
 - **accent.base / surface.base** — focus ring, same value as the link colour
 - **status.danger.ink / surface.base** — invalid field outline: the meaningful colour, not the soft tint. status.*.border is a decorative hairline inside a tinted surface and is deliberately not gated — it is never the only signal.
+- **catalog.content.ink / catalog.content.field** — chip initials are text: the glyph and the two letters sit on the category's own field (catalog-tokens: five categories, content/identity/security/operations/platform)
+- **catalog.content.ink / surface.base** — the same gliph with no chip around it: the `bare` size paints the ink on the page
 - **Tightest margin today** — border.strong on surface.base (light) is 3.32:1 against a 3:1 minimum; it is in the list so the next person sees it before production does.
 <!-- END GENERATED:contrast -->

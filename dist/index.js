@@ -133,6 +133,52 @@ export const tokens = {
       }
     }
   },
+  "catalog": {
+    "light": {
+      "content": {
+        "ink": "#006367",
+        "field": "#daf8f9"
+      },
+      "identity": {
+        "ink": "#364f8c",
+        "field": "#e7f1ff"
+      },
+      "security": {
+        "ink": "#773865",
+        "field": "#ffe9f8"
+      },
+      "operations": {
+        "ink": "#565615",
+        "field": "#f2f3e0"
+      },
+      "platform": {
+        "ink": "#4f5357",
+        "field": "#f0f1f3"
+      }
+    },
+    "dark": {
+      "content": {
+        "ink": "#5ed2d6",
+        "field": "#092323"
+      },
+      "identity": {
+        "ink": "#9dbdff",
+        "field": "#171e2d"
+      },
+      "security": {
+        "ink": "#eca3d3",
+        "field": "#281823"
+      },
+      "operations": {
+        "ink": "#c1c382",
+        "field": "#1f1f11"
+      },
+      "platform": {
+        "ink": "#babec3",
+        "field": "#1a1f24"
+      }
+    }
+  },
   "typography": {
     "family": {
       "sans": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
@@ -417,6 +463,58 @@ export const tokens = {
       "bg": "surface.base",
       "min": 3,
       "note": "invalid field outline: the meaningful colour, not the soft tint. status.*.border is a decorative hairline inside a tinted surface and is deliberately not gated — it is never the only signal."
+    },
+    {
+      "fg": "catalog.content.ink",
+      "bg": "catalog.content.field",
+      "min": 4.5,
+      "note": "chip initials are text: the glyph and the two letters sit on the category's own field (catalog-tokens: five categories, content/identity/security/operations/platform)"
+    },
+    {
+      "fg": "catalog.identity.ink",
+      "bg": "catalog.identity.field",
+      "min": 4.5
+    },
+    {
+      "fg": "catalog.security.ink",
+      "bg": "catalog.security.field",
+      "min": 4.5
+    },
+    {
+      "fg": "catalog.operations.ink",
+      "bg": "catalog.operations.field",
+      "min": 4.5
+    },
+    {
+      "fg": "catalog.platform.ink",
+      "bg": "catalog.platform.field",
+      "min": 4.5
+    },
+    {
+      "fg": "catalog.content.ink",
+      "bg": "surface.base",
+      "min": 4.5,
+      "note": "the same gliph with no chip around it: the `bare` size paints the ink on the page"
+    },
+    {
+      "fg": "catalog.identity.ink",
+      "bg": "surface.base",
+      "min": 4.5
+    },
+    {
+      "fg": "catalog.security.ink",
+      "bg": "surface.base",
+      "min": 4.5
+    },
+    {
+      "fg": "catalog.operations.ink",
+      "bg": "surface.base",
+      "min": 4.5
+    },
+    {
+      "fg": "catalog.platform.ink",
+      "bg": "surface.base",
+      "min": 4.5
     }
   ]
 };
@@ -542,6 +640,16 @@ const variableSets = {
     "--mgr-color-status-info-surface": "#e6eef2",
     "--mgr-color-status-info-border": "#a9c2cf",
     "--mgr-color-status-info-solid": "#0e4a67",
+    "--mgr-catalog-content-ink": "#006367",
+    "--mgr-catalog-content-field": "#daf8f9",
+    "--mgr-catalog-identity-ink": "#364f8c",
+    "--mgr-catalog-identity-field": "#e7f1ff",
+    "--mgr-catalog-security-ink": "#773865",
+    "--mgr-catalog-security-field": "#ffe9f8",
+    "--mgr-catalog-operations-ink": "#565615",
+    "--mgr-catalog-operations-field": "#f2f3e0",
+    "--mgr-catalog-platform-ink": "#4f5357",
+    "--mgr-catalog-platform-field": "#f0f1f3",
     "--mgr-shadow-xs": "0 1px 2px rgba(17, 22, 27, 0.06)",
     "--mgr-shadow-sm": "0 2px 6px rgba(17, 22, 27, 0.08)",
     "--mgr-shadow-md": "0 10px 28px -10px rgba(17, 22, 27, 0.22)",
@@ -665,6 +773,16 @@ const variableSets = {
     "--mgr-color-status-info-surface": "#10262e",
     "--mgr-color-status-info-border": "#2b525f",
     "--mgr-color-status-info-solid": "#7cc4e4",
+    "--mgr-catalog-content-ink": "#5ed2d6",
+    "--mgr-catalog-content-field": "#092323",
+    "--mgr-catalog-identity-ink": "#9dbdff",
+    "--mgr-catalog-identity-field": "#171e2d",
+    "--mgr-catalog-security-ink": "#eca3d3",
+    "--mgr-catalog-security-field": "#281823",
+    "--mgr-catalog-operations-ink": "#c1c382",
+    "--mgr-catalog-operations-field": "#1f1f11",
+    "--mgr-catalog-platform-ink": "#babec3",
+    "--mgr-catalog-platform-field": "#1a1f24",
     "--mgr-shadow-xs": "0 1px 2px rgba(0, 0, 0, 0.5)",
     "--mgr-shadow-sm": "0 2px 8px rgba(0, 0, 0, 0.55)",
     "--mgr-shadow-md": "0 12px 32px -12px rgba(0, 0, 0, 0.72)",

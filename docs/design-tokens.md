@@ -57,7 +57,7 @@ controls follow. Under `prefers-reduced-motion: reduce` the generated CSS turns 
 
 ## Contrast
 
-29 pairs × 2 themes = 58 measurements, WCAG 2.2 AA: 4.5:1 for text, 3:1
+39 pairs × 2 themes = 78 measurements, WCAG 2.2 AA: 4.5:1 for text, 3:1
 for the boundary of a control and for a focus indicator. A pair below its minimum stops the package's
 build before the stylesheet is written, so a low-contrast pairing cannot ship.
 
@@ -92,6 +92,16 @@ build before the stylesheet is written, so a low-contrast pairing cannot ship.
 | `border.strong` on `surface.base` | 3:1 | 3.32:1 pass | 4.46:1 pass |
 | `accent.base` on `surface.base` | 3:1 | 9.25:1 pass | 8.57:1 pass |
 | `status.danger.ink` on `surface.base` | 3:1 | 7.67:1 pass | 8.46:1 pass |
+| `catalog.content.ink` on `catalog.content.field` | 4.5:1 | 6.30:1 pass | 9.14:1 pass |
+| `catalog.identity.ink` on `catalog.identity.field` | 4.5:1 | 6.94:1 pass | 8.85:1 pass |
+| `catalog.security.ink` on `catalog.security.field` | 4.5:1 | 7.20:1 pass | 8.63:1 pass |
+| `catalog.operations.ink` on `catalog.operations.field` | 4.5:1 | 6.82:1 pass | 9.03:1 pass |
+| `catalog.platform.ink` on `catalog.platform.field` | 4.5:1 | 6.86:1 pass | 8.88:1 pass |
+| `catalog.content.ink` on `surface.base` | 4.5:1 | 6.81:1 pass | 10.45:1 pass |
+| `catalog.identity.ink` on `surface.base` | 4.5:1 | 7.65:1 pass | 9.99:1 pass |
+| `catalog.security.ink` on `surface.base` | 4.5:1 | 8.00:1 pass | 9.62:1 pass |
+| `catalog.operations.ink` on `surface.base` | 4.5:1 | 7.41:1 pass | 10.20:1 pass |
+| `catalog.platform.ink` on `surface.base` | 4.5:1 | 7.50:1 pass | 10.07:1 pass |
 
 - **text.primary / surface.base** — body copy and table cells
 - **text.primary / surface.sunken** — table header, page gutter
@@ -108,11 +118,13 @@ build before the stylesheet is written, so a low-contrast pairing cannot ship.
 - **border.strong / surface.base** — table rules carry the structure of the data
 - **accent.base / surface.base** — focus ring, same value as the link colour
 - **status.danger.ink / surface.base** — invalid field outline: the meaningful colour, not the soft tint. status.*.border is a decorative hairline inside a tinted surface and is deliberately not gated — it is never the only signal.
+- **catalog.content.ink / catalog.content.field** — chip initials are text: the glyph and the two letters sit on the category's own field (catalog-tokens: five categories, content/identity/security/operations/platform)
+- **catalog.content.ink / surface.base** — the same gliph with no chip around it: the `bare` size paints the ink on the page
 - **Tightest margin today** — border.strong on surface.base (light) is 3.32:1 against a 3:1 minimum; it is in the list so the next person sees it before production does.
 
 ## The tokens
 
-121 CSS custom properties. Colour and shadow are resolved per theme; everything else is the
+131 CSS custom properties. Colour, catalog and shadow are resolved per theme; everything else is the
 same in both.
 
 **Colour** — 39 variables
@@ -158,6 +170,21 @@ same in both.
 | `--mgr-color-status-info-surface` | `#e6eef2` | `#10262e` | `color.status.info.surface` |
 | `--mgr-color-status-info-border` | `#a9c2cf` | `#2b525f` | `color.status.info.border` |
 | `--mgr-color-status-info-solid` | `#0e4a67` | `#7cc4e4` | `color.status.info.solid` |
+
+**Catalog** — 10 variables
+
+| Variable | Light | Dark | Source |
+| --- | --- | --- | --- |
+| `--mgr-catalog-content-ink` | `#006367` | `#5ed2d6` | `catalog.content.ink` |
+| `--mgr-catalog-content-field` | `#daf8f9` | `#092323` | `catalog.content.field` |
+| `--mgr-catalog-identity-ink` | `#364f8c` | `#9dbdff` | `catalog.identity.ink` |
+| `--mgr-catalog-identity-field` | `#e7f1ff` | `#171e2d` | `catalog.identity.field` |
+| `--mgr-catalog-security-ink` | `#773865` | `#eca3d3` | `catalog.security.ink` |
+| `--mgr-catalog-security-field` | `#ffe9f8` | `#281823` | `catalog.security.field` |
+| `--mgr-catalog-operations-ink` | `#565615` | `#c1c382` | `catalog.operations.ink` |
+| `--mgr-catalog-operations-field` | `#f2f3e0` | `#1f1f11` | `catalog.operations.field` |
+| `--mgr-catalog-platform-ink` | `#4f5357` | `#babec3` | `catalog.platform.ink` |
+| `--mgr-catalog-platform-field` | `#f0f1f3` | `#1a1f24` | `catalog.platform.field` |
 
 **Shadow** — 4 variables
 

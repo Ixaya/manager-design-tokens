@@ -27,10 +27,12 @@ export function renderCss(tokens, declared) {
 
   const lightBlock = [
     ...declared.colour[modes[0]].map(([n, v]) => [n, v]),
+    ...declared.catalog[modes[0]].map(([n, v]) => [n, v]),
     ...declared.shadow[modes[0]].map(([n, v]) => [n, v]),
   ];
   const darkBlock = [
     ...declared.colour[modes[1]].map(([n, v]) => [n, v]),
+    ...declared.catalog[modes[1]].map(([n, v]) => [n, v]),
     ...declared.shadow[modes[1]].map(([n, v]) => [n, v]),
   ];
   const staticBlock = declared.static.map(([n, v]) => [n, v]);
@@ -87,6 +89,7 @@ function variablesFor(declared, mode) {
   const out = {};
   for (const [n, v] of declared.static) out[n] = v;
   for (const [n, v] of declared.colour[mode]) out[n] = v;
+  for (const [n, v] of declared.catalog[mode]) out[n] = v;
   for (const [n, v] of declared.shadow[mode]) out[n] = v;
   return out;
 }
@@ -130,6 +133,8 @@ export function renderDts(tokens, declared) {
 export interface DesignTokens {
   meta: { name: string; version: string; prefix: string; modes: ThemeMode[]; defaultMode: ThemeMode; inherits: string };
   color: Record<ThemeMode, Record<string, string>>;
+  /** Generated --mgr-catalog-<category>-<ink|field>: the colour of a module category, per mode. */
+  catalog: Record<ThemeMode, Record<string, Record<string, string>>>;
   typography: Record<string, Record<string, string>>;
   space: Record<string, string>;
   radius: Record<string, string>;
@@ -181,11 +186,12 @@ export function tokenTablesMarkdown(declared) {
   const section = (title, group) => {
     const rows = declared.rows.filter((row) => row.group === group);
     if (rows.length === 0) return '';
-    const table = group === 'colour' || group === 'shadow' ? themedTable(rows) : flatTable(rows);
+    const table = ['colour', 'shadow', 'catalog'].includes(group) ? themedTable(rows) : flatTable(rows);
     return `**${title}** — ${rows.length} variables\n\n${table}\n`;
   };
   return [
     section('Colour', 'colour'),
+    section('Catalog', 'catalog'),
     section('Shadow', 'shadow'),
     section('Typography', 'typography'),
     section('Space', 'space'),
@@ -433,12 +439,12 @@ export function renderDemo(template, tokens, declared, result) {
       VERSION: escapeHtml(tokens.meta.version),
       PREFIX: escapeHtml(declared.prefix),
       TOKEN_COUNT: String(declared.rows.length),
-      REFERENCE_COUNT: String(declared.rows.filter((row) => !['colour', 'shadow'].includes(row.group)).length),
+      REFERENCE_COUNT: String(declared.rows.filter((row) => !['colour', 'shadow', 'catalog'].includes(row.group)).length),
       PAIR_COUNT: String(result.pairs),
       MEASUREMENT_COUNT: String(result.measurements),
-      COLOUR_ROWS: swatchTable(declared.rows.filter((row) => row.group === 'colour')),
+      COLOUR_ROWS: swatchTable(declared.rows.filter((row) => ['colour', 'catalog'].includes(row.group))),
       SHADOW_ROWS: themedCodeTable(declared.rows.filter((row) => row.group === 'shadow')),
-      REFERENCE_ROWS: referenceTable(declared.rows.filter((row) => !['colour', 'shadow'].includes(row.group))),
+      REFERENCE_ROWS: referenceTable(declared.rows.filter((row) => !['colour', 'shadow', 'catalog'].includes(row.group))),
       CONTRAST_HEAD: contrast.head,
       CONTRAST_BODY: contrast.body,
       TIGHTEST: result.tightest

@@ -28,9 +28,19 @@ export function contrast(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
+/**
+ * Resolve `pair.fg` / `pair.bg` in one mode.
+ *
+ * A dotted path is relative to `color` unless it names another themed section —
+ * `catalog.<category>.<ink|field>` lives in `tokens.catalog`, because the chip's
+ * colours are the module catalog's vocabulary and not a schema role.
+ */
 function resolve(tokens, mode, dotted) {
-  let node = tokens.color[mode];
-  for (const part of dotted.split('.')) {
+  const parts = dotted.split('.');
+  const themed = parts[0] === 'catalog' ? tokens.catalog?.[mode] : tokens.color[mode];
+  if (parts[0] === 'catalog') parts.shift();
+  let node = themed;
+  for (const part of parts) {
     if (node === undefined || node === null) return undefined;
     node = node[part];
   }

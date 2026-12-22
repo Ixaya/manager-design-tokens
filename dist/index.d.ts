@@ -3,6 +3,8 @@ export type ThemeMode = 'light' | 'dark';
 export interface DesignTokens {
   meta: { name: string; version: string; prefix: string; modes: ThemeMode[]; defaultMode: ThemeMode; inherits: string };
   color: Record<ThemeMode, Record<string, string>>;
+  /** Generated --mgr-catalog-<category>-<ink|field>: the colour of a module category, per mode. */
+  catalog: Record<ThemeMode, Record<string, Record<string, string>>>;
   typography: Record<string, Record<string, string>>;
   space: Record<string, string>;
   radius: Record<string, string>;

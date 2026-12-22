@@ -77,6 +77,7 @@ export function declare(tokens) {
 
   const colour = {};
   const shadow = {};
+  const catalog = {};
   for (const mode of modes) {
     colour[mode] = [...flatten(tokens.color[mode], [], new Map())].map(([role, value]) => [
       name('color', role.split('.').join('-')),
@@ -87,6 +88,14 @@ export function declare(tokens) {
       name('shadow', role),
       value,
       `shadow.${mode}.${role}`,
+    ]);
+    // `catalog.<category>.<ink|field>`: the colour of a module category. It is a
+    // themed role like the rest (same modes, same contract), but its names are
+    // the vocabulary of the module catalog, not of the schema: `--mgr-catalog-<slug>-ink`.
+    catalog[mode] = [...flatten(tokens.catalog[mode], [], new Map())].map(([role, value]) => [
+      name('catalog', role.split('.').join('-')),
+      value,
+      `catalog.${mode}.${role}`,
     ]);
   }
 
@@ -101,9 +110,13 @@ export function declare(tokens) {
       const darkValue = shadow[modes[1]]?.[index]?.[1] ?? value;
       return { variable, path: path.replace(`shadow.${modes[0]}.`, 'shadow.'), group: 'shadow', light: value, dark: darkValue };
     }),
+    ...catalog[modes[0]].map(([variable, value, path], index) => {
+      const darkValue = catalog[modes[1]]?.[index]?.[1] ?? value;
+      return { variable, path: path.replace(`catalog.${modes[0]}.`, 'catalog.'), group: 'catalog', light: value, dark: darkValue };
+    }),
   ];
 
-  return { prefix, modes, static: staticEntries, colour, shadow, rows };
+  return { prefix, modes, static: staticEntries, colour, shadow, catalog, rows };
 }
 
 /** Rows of one table group, in declaration order. */

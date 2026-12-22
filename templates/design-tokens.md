@@ -67,7 +67,7 @@ build before the stylesheet is written, so a low-contrast pairing cannot ship.
 
 ## The tokens
 
-{{TOKEN_COUNT}} CSS custom properties. Colour and shadow are resolved per theme; everything else is the
+{{TOKEN_COUNT}} CSS custom properties. Colour, catalog and shadow are resolved per theme; everything else is the
 same in both.
 
 {{TOKEN_TABLES}}

@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "pairs": 29,
-  "measurements": 58,
+  "pairs": 39,
+  "measurements": 78,
   "modes": [
     "light",
     "dark"
@@ -329,6 +329,116 @@
       "ok": true
     },
     {
+      "mode": "light",
+      "fg": "catalog.content.ink",
+      "bg": "catalog.content.field",
+      "fgValue": "#006367",
+      "bgValue": "#daf8f9",
+      "ratio": 6.3,
+      "min": 4.5,
+      "note": "chip initials are text: the glyph and the two letters sit on the category's own field (catalog-tokens: five categories, content/identity/security/operations/platform)",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.identity.ink",
+      "bg": "catalog.identity.field",
+      "fgValue": "#364f8c",
+      "bgValue": "#e7f1ff",
+      "ratio": 6.94,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.security.ink",
+      "bg": "catalog.security.field",
+      "fgValue": "#773865",
+      "bgValue": "#ffe9f8",
+      "ratio": 7.2,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.operations.ink",
+      "bg": "catalog.operations.field",
+      "fgValue": "#565615",
+      "bgValue": "#f2f3e0",
+      "ratio": 6.82,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.platform.ink",
+      "bg": "catalog.platform.field",
+      "fgValue": "#4f5357",
+      "bgValue": "#f0f1f3",
+      "ratio": 6.86,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.content.ink",
+      "bg": "surface.base",
+      "fgValue": "#006367",
+      "bgValue": "#fcfbf8",
+      "ratio": 6.81,
+      "min": 4.5,
+      "note": "the same gliph with no chip around it: the `bare` size paints the ink on the page",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.identity.ink",
+      "bg": "surface.base",
+      "fgValue": "#364f8c",
+      "bgValue": "#fcfbf8",
+      "ratio": 7.65,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.security.ink",
+      "bg": "surface.base",
+      "fgValue": "#773865",
+      "bgValue": "#fcfbf8",
+      "ratio": 8,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.operations.ink",
+      "bg": "surface.base",
+      "fgValue": "#565615",
+      "bgValue": "#fcfbf8",
+      "ratio": 7.41,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "fg": "catalog.platform.ink",
+      "bg": "surface.base",
+      "fgValue": "#4f5357",
+      "bgValue": "#fcfbf8",
+      "ratio": 7.5,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
       "mode": "dark",
       "fg": "text.primary",
       "bg": "surface.base",
@@ -645,6 +755,116 @@
       "ratio": 8.46,
       "min": 3,
       "note": "invalid field outline: the meaningful colour, not the soft tint. status.*.border is a decorative hairline inside a tinted surface and is deliberately not gated — it is never the only signal.",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.content.ink",
+      "bg": "catalog.content.field",
+      "fgValue": "#5ed2d6",
+      "bgValue": "#092323",
+      "ratio": 9.14,
+      "min": 4.5,
+      "note": "chip initials are text: the glyph and the two letters sit on the category's own field (catalog-tokens: five categories, content/identity/security/operations/platform)",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.identity.ink",
+      "bg": "catalog.identity.field",
+      "fgValue": "#9dbdff",
+      "bgValue": "#171e2d",
+      "ratio": 8.85,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.security.ink",
+      "bg": "catalog.security.field",
+      "fgValue": "#eca3d3",
+      "bgValue": "#281823",
+      "ratio": 8.63,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.operations.ink",
+      "bg": "catalog.operations.field",
+      "fgValue": "#c1c382",
+      "bgValue": "#1f1f11",
+      "ratio": 9.03,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.platform.ink",
+      "bg": "catalog.platform.field",
+      "fgValue": "#babec3",
+      "bgValue": "#1a1f24",
+      "ratio": 8.88,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.content.ink",
+      "bg": "surface.base",
+      "fgValue": "#5ed2d6",
+      "bgValue": "#0e1216",
+      "ratio": 10.45,
+      "min": 4.5,
+      "note": "the same gliph with no chip around it: the `bare` size paints the ink on the page",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.identity.ink",
+      "bg": "surface.base",
+      "fgValue": "#9dbdff",
+      "bgValue": "#0e1216",
+      "ratio": 9.99,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.security.ink",
+      "bg": "surface.base",
+      "fgValue": "#eca3d3",
+      "bgValue": "#0e1216",
+      "ratio": 9.62,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.operations.ink",
+      "bg": "surface.base",
+      "fgValue": "#c1c382",
+      "bgValue": "#0e1216",
+      "ratio": 10.2,
+      "min": 4.5,
+      "note": "",
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "fg": "catalog.platform.ink",
+      "bg": "surface.base",
+      "fgValue": "#babec3",
+      "bgValue": "#0e1216",
+      "ratio": 10.07,
+      "min": 4.5,
+      "note": "",
       "ok": true
     }
   ]
